@@ -1372,6 +1372,11 @@
       .event-feature-img--wide { aspect-ratio: 16 / 9; }
     }
 
+    /* Same image box height as the FTS card on desktop */
+    @media (min-width: 761px) {
+      .event-feature-img--match { min-height: 486px; }
+    }
+
     .infopack-link {
       display: inline-flex;
       align-items: center;
@@ -1506,8 +1511,8 @@
         <div class="events-grid events-grid--single">
 
           <!-- Adventure Through Seasons: recruitment open -->
-          <div class="event-card-feature event-card-feature--wide">
-            <div class="event-feature-img event-feature-img--wide">
+          <div class="event-card-feature">
+            <div class="event-feature-img event-feature-img--poster event-feature-img--match">
               <img src="projects/img/adventure-through-seasons.jpg" width="1600" height="900" loading="lazy" alt="Erasmus+ training course Adventure Through Seasons, winter activity, Volda, Norway, 19–27 January 2027">
               <div class="event-live-badge">
                 <span class="live-dot"></span>
