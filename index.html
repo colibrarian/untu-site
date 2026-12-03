@@ -1426,6 +1426,11 @@
       .ev-modal-title { font-size: 18px; }
     }
 
+    /* Image fills the whole box, no beige frame (Adventure card) */
+    .event-feature-img--fill img { object-fit: cover; padding: 0; position: absolute; inset: 0; }
+    @media (max-width: 760px) { .event-feature-img--fill { aspect-ratio: 1332 / 1374; } }
+    @media (max-width: 760px) { .event-feature-img--fill .event-live-badge { top: 8px; left: 8px; padding: 3px 9px 3px 7px; font-size: 9.5px; } }
+
     .infopack-link {
       display: inline-flex;
       align-items: center;
@@ -1561,7 +1566,7 @@
 
           <!-- Adventure Through Seasons: recruitment open -->
           <div class="event-card-feature">
-            <div class="event-feature-img event-feature-img--poster event-feature-img--match">
+            <div class="event-feature-img event-feature-img--poster event-feature-img--match event-feature-img--fill">
               <img src="projects/img/adventure-through-seasons-card.jpg" width="1332" height="1374" loading="lazy" alt="Erasmus+ training course Adventure Through Seasons, winter activity, Volda, Norway, 19–27 January 2027">
               <div class="event-live-badge">
                 <span class="live-dot"></span>
