@@ -1427,6 +1427,10 @@
     }
 
     /* Image fills the whole box, no beige frame (Adventure card) */
+    /* Adventure card: top block at the top, logo + buttons at the bottom */
+    .event-feature-body--spread { justify-content: flex-start; }
+    .event-feature-body--spread .event-feature-badges { margin-top: auto; }
+
     .event-feature-img--fill img { object-fit: cover; padding: 0; position: absolute; inset: 0; }
     @media (max-width: 760px) { .event-feature-img--fill { aspect-ratio: 1332 / 1374; } }
     @media (max-width: 760px) { .event-feature-img--fill .event-live-badge { top: 8px; left: 8px; padding: 3px 9px 3px 7px; font-size: 9.5px; } }
@@ -1573,7 +1577,7 @@
                 Applications open
               </div>
             </div>
-            <div class="event-feature-body">
+            <div class="event-feature-body event-feature-body--spread">
               <p class="event-stage">Upcoming · Erasmus+ training course</p>
               <div class="event-tags-row">
                 <span class="ev-tag ev-tag--date">📅 19–27 January 2027</span>
@@ -1583,7 +1587,7 @@
               <div class="event-feature-title">Adventure Through Seasons: Exchanging Tools, Approaches, and Best Practices in Outdoor Education for Youth Work</div>
 
               <p class="event-feature-text">
-                Call for participants from Latvia, France, Germany, Italy, Estonia, Hungary and Sweden.
+                This outdoor winter training course brings together youth workers from Latvia, France, Germany, Italy, Estonia, Hungary and Sweden to explore outdoor education, adventure-based learning and mental well-being through nature. Accommodation, food and transport are fully covered by Erasmus+.
               </p>
 
               <div class="event-feature-badges">
