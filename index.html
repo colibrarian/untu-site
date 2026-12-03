@@ -1334,16 +1334,19 @@
     }
 
     /* Poster-style event image (full illustration shown uncropped, not a photo crop) */
+    /* 4:5 poster area (1080x1350 images fill it edge to edge, no backing) */
     .event-feature-img--poster {
       background: #f2ece1;
+      min-height: 0;
+      aspect-ratio: 4 / 5;
+      align-self: start;
     }
     .event-feature-img--poster img {
-      object-fit: contain;
-      padding: 14px;
-      box-sizing: border-box;
+      object-fit: cover;
     }
     @media (max-width: 760px) {
-      .event-feature-img--poster img { position: static; padding: 18px; }
+      .event-feature-img--poster { aspect-ratio: 4 / 5; }
+      .event-feature-img--poster img { position: absolute; }
     }
 
     /* Active projects: stage line + wide 16:9 poster card */
