@@ -1377,6 +1377,55 @@
       .event-feature-img--match { min-height: 486px; }
     }
 
+    /* Event details popup */
+    .ev-modal {
+      width: min(640px, calc(100vw - 32px));
+      max-height: calc(100vh - 48px);
+      padding: 0;
+      border: 1px solid var(--stroke2);
+      border-radius: var(--radius2);
+      background: #12151c;
+      color: var(--text);
+      box-shadow: var(--shadow);
+      font-family: inherit;
+    }
+    .ev-modal::backdrop { background: rgba(5,6,10,.72); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+    .ev-modal-inner { position: relative; padding: 34px 36px 30px; }
+    .ev-modal-close {
+      position: absolute; top: 14px; right: 14px;
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 1px solid var(--stroke); background: rgba(255,255,255,.05);
+      color: var(--text); font-size: 22px; line-height: 1; cursor: pointer;
+    }
+    .ev-modal-close:hover { border-color: var(--stroke2); background: rgba(255,255,255,.1); }
+    .ev-modal-title { margin: 0 44px 14px 0; font-size: 22px; font-weight: 900; line-height: 1.25; letter-spacing: -.01em; }
+    .ev-modal h4 {
+      margin: 24px 0 10px; font-size: 11px; font-weight: 800; letter-spacing: .08em;
+      text-transform: uppercase; color: var(--accent);
+    }
+    .ev-modal p { margin: 0; font-size: 14px; line-height: 1.65; color: var(--muted); }
+    .ev-modal ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+    .ev-modal li { position: relative; padding-left: 18px; font-size: 14px; line-height: 1.55; color: var(--muted); }
+    .ev-modal li::before {
+      content: ""; position: absolute; left: 0; top: .62em;
+      width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+    }
+    .ev-modal-countries { margin-top: 12px !important; }
+    .ev-modal-covered {
+      margin-top: 22px !important; padding: 14px 16px; border-radius: 14px;
+      background: rgba(255,210,51,.08); border: 1px solid rgba(255,210,51,.28);
+      color: rgba(255,255,255,.9) !important; font-weight: 600;
+    }
+    .ev-modal-foot { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
+    .ev-modal-contact { font-size: 13px; color: var(--muted2); }
+    .ev-modal-contact a { color: var(--text); }
+    button.infopack-link { cursor: pointer; }
+    body.modal-open { overflow: hidden; }
+    @media (max-width: 760px) {
+      .ev-modal-inner { padding: 26px 20px 22px; }
+      .ev-modal-title { font-size: 18px; }
+    }
+
     .infopack-link {
       display: inline-flex;
       align-items: center;
@@ -1513,7 +1562,7 @@
           <!-- Adventure Through Seasons: recruitment open -->
           <div class="event-card-feature">
             <div class="event-feature-img event-feature-img--poster event-feature-img--match">
-              <img src="projects/img/adventure-through-seasons.jpg" width="1600" height="900" loading="lazy" alt="Erasmus+ training course Adventure Through Seasons, winter activity, Volda, Norway, 19–27 January 2027">
+              <img src="projects/img/adventure-through-seasons-card.jpg" width="1332" height="1374" loading="lazy" alt="Erasmus+ training course Adventure Through Seasons, winter activity, Volda, Norway, 19–27 January 2027">
               <div class="event-live-badge">
                 <span class="live-dot"></span>
                 Applications open
@@ -1538,7 +1587,10 @@
                 </div>
               </div>
 
-              <a class="event-apply-btn" href="https://forms.gle/JN2NJA7eXsd6WuYz8" target="_blank" rel="noopener">Apply now</a>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+                <a class="event-apply-btn" href="https://forms.gle/JN2NJA7eXsd6WuYz8" target="_blank" rel="noopener">Apply now</a>
+                <button type="button" class="infopack-link" data-open-modal="ats-modal">About the course</button>
+              </div>
             </div>
           </div>
 
@@ -1581,6 +1633,50 @@
         </div>
       </div>
     </section>
+
+    <!-- Adventure Through Seasons: details popup -->
+    <dialog class="ev-modal" id="ats-modal" aria-labelledby="ats-modal-title">
+      <div class="ev-modal-inner">
+        <button type="button" class="ev-modal-close" data-close-modal aria-label="Close">&times;</button>
+        <p class="event-stage">Erasmus+ training course · Applications open</p>
+        <h3 class="ev-modal-title" id="ats-modal-title">Adventure Through Seasons: Exchanging Tools, Approaches, and Best Practices in Outdoor Education for Youth Work</h3>
+        <div class="event-tags-row">
+          <span class="ev-tag ev-tag--date">19–27 January 2027</span>
+          <span class="ev-tag ev-tag--loc">Volda, Norway</span>
+        </div>
+
+        <h4>What is it about?</h4>
+        <p>This outdoor winter training course brings together youth workers from different countries to explore outdoor education, adventure-based learning, and mental well-being through nature.</p>
+
+        <h4>You will experience</h4>
+        <ul>
+          <li>Hiking and outdoor activities in Norwegian nature</li>
+          <li>Skiing and building with snow</li>
+          <li>Cooking outdoors</li>
+          <li>Learning practical tools for youth work</li>
+          <li>Exchanging methods with international participants</li>
+          <li>Developing your own ideas for local impact</li>
+        </ul>
+
+        <h4>Who we are looking for</h4>
+        <ul>
+          <li>Youth workers, volunteers, facilitators, NGO members</li>
+          <li>With personal experience in outdoor activities, comfortable in mountain and nature environments: the programme includes practical activities such as hiking and climbing</li>
+          <li>Motivated to implement outdoor activities in their organisation</li>
+          <li>Motivated to learn and share knowledge after the project</li>
+          <li>With a basic level of English</li>
+          <li>Aged 23–45</li>
+        </ul>
+        <p class="ev-modal-countries">Participants from Latvia, France, Germany, Italy, Estonia, Hungary and Sweden.</p>
+
+        <p class="ev-modal-covered">Accommodation, food and transport are fully covered by the Erasmus+ programme.</p>
+
+        <div class="ev-modal-foot">
+          <a class="event-apply-btn" href="https://forms.gle/JN2NJA7eXsd6WuYz8" target="_blank" rel="noopener">Apply now</a>
+          <span class="ev-modal-contact">Questions: <a href="mailto:projects@untu.ngo">projects@untu.ngo</a></span>
+        </div>
+      </div>
+    </dialog>
 
     <!-- ABOUT -->
     <section id="about">
@@ -2143,6 +2239,15 @@
     } else {
       eventCards.forEach(card => card.classList.add('visible'));
     }
+    // Event details popups
+    document.querySelectorAll('[data-open-modal]').forEach(btn => {
+      const dlg = document.getElementById(btn.dataset.openModal);
+      if (!dlg || typeof dlg.showModal !== 'function') return;
+      btn.addEventListener('click', () => { dlg.showModal(); document.body.classList.add('modal-open'); });
+      dlg.addEventListener('close', () => document.body.classList.remove('modal-open'));
+      dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+      dlg.querySelectorAll('[data-close-modal]').forEach(c => c.addEventListener('click', () => dlg.close()));
+    });
   </script>
 </body>
 </html>
