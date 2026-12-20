@@ -1,0 +1,875 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Synonym Sprint · From Thinking to Speaking</title>
+<meta name="description" content="A team word game for a group: read the meaning, shout a synonym that starts with the round's letter. 8 rounds, 80 words, 15 seconds per word. From Thinking to Speaking, Erasmus+ training course.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Biedrība UNTU">
+<meta property="og:title" content="Synonym Sprint · From Thinking to Speaking">
+<meta property="og:description" content="A team word game: shout a synonym that starts with the round's letter. 8 rounds, 80 words.">
+<meta property="og:image" content="https://untu.ngo/projects/og/fts-synonym-sprint-preview.jpg">
+<meta property="og:url" content="https://untu.ngo/projects/fts-synonym-sprint/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://untu.ngo/projects/fts-synonym-sprint/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme:dark;
+    --ink:#0b0b0a;
+    --ink-soft:#161513;
+    --panel:#1d1b18;
+    --line:#34312b;
+    --red:#ff4520;
+    --red-deep:#c93414;
+    --blue:#3f7fe0;
+    --cream:#f2ecdd;
+    --cream-deep:#e4dcc4;
+    --white:#fbfbf6;
+    --dim:#a8a395;
+    --text-dark:#14110d;
+    --display:'Anton',Impact,sans-serif;
+    --sans:'Space Grotesk',system-ui,-apple-system,sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  [hidden]{display:none!important}
+  body{
+    background:var(--ink);
+    background-image:radial-gradient(circle at 1px 1px, rgba(255,255,255,0.05) 1px, transparent 0);
+    background-size:22px 22px;
+    color:var(--white);
+    font-family:var(--sans);
+    min-height:100vh;
+    overflow:hidden;
+    -webkit-font-smoothing:antialiased;
+    padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  #glow{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(58% 52% at 50% 44%, var(--glow-color, rgba(255,69,32,.12)), transparent 72%);
+    opacity:0;transition:opacity .5s ease, background .4s linear;
+  }
+  #glow.on{opacity:1}
+  #app{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column}
+  .screen{flex:1;display:none;flex-direction:column}
+  .screen.active{display:flex}
+
+  /* ─── MENU ─── */
+  #menu{
+    align-items:center;justify-content:center;text-align:center;
+    gap:clamp(22px,4vh,42px);padding:clamp(24px,5vh,56px) 24px;
+  }
+  .kicker{
+    font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+    color:#c8c4b6;display:flex;align-items:center;gap:10px;justify-content:center;
+  }
+  .kicker .short{display:none}
+  @media (max-width:560px){ .kicker .long{display:none} .kicker .short{display:inline} .topmeta .t1{letter-spacing:.02em;white-space:nowrap} }
+  .kicker.sub{color:var(--dim);font-size:11.5px}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--red);display:inline-block}
+  h1{
+    font-family:var(--display);font-weight:400;text-transform:uppercase;
+    font-size:clamp(52px,9.4vw,128px);
+    line-height:.92;margin:6px 0 4px;letter-spacing:.005em;
+  }
+  h1 em{font-style:normal;color:var(--red)}
+  .lede{
+    max-width:54ch;margin:0;color:var(--dim);
+    font-size:clamp(15px,1.55vw,19px);line-height:1.55;
+  }
+  .lede b{color:var(--white);font-weight:600}
+
+  .rounds{
+    display:grid;grid-template-columns:repeat(8,minmax(0,1fr));
+    gap:clamp(8px,1.1vw,14px);width:min(1120px,94vw);
+  }
+  @media (max-width:900px){ .rounds{grid-template-columns:repeat(4,1fr)} }
+
+  .round-btn{
+    appearance:none;background:var(--cream);border:0;
+    border-radius:24px;color:var(--text-dark);
+    padding:clamp(14px,2.2vh,24px) 8px clamp(12px,1.8vh,18px);
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+    cursor:pointer;font-family:var(--sans);
+    transition:transform .2s ease,box-shadow .2s ease,background .2s ease;
+  }
+  .round-btn:hover,.round-btn:focus-visible{
+    transform:translateY(-2px);box-shadow:0 14px 26px rgba(0,0,0,.35);outline:none;
+  }
+  .round-btn:focus-visible{box-shadow:0 0 0 3px var(--red)}
+  .round-btn .glyph{
+    font-family:var(--display);font-size:clamp(34px,4.2vw,58px);line-height:1;color:var(--red);
+  }
+  .round-btn .count{font-family:var(--mono);font-size:11px;color:#6d6754;letter-spacing:.08em;text-transform:uppercase}
+  .round-btn.done{background:var(--cream-deep)}
+  .round-btn.done .glyph{color:#9a937e}
+  .round-btn.done .count{color:#2c5cb0;font-weight:600}
+
+  .hint{color:var(--dim);font-size:13px;line-height:2;margin:0}
+  kbd{
+    font-family:var(--mono);font-size:11.5px;font-weight:500;
+    background:var(--ink-soft);border:1px solid var(--line);border-bottom-width:2px;
+    border-radius:6px;padding:2px 7px;color:var(--white);margin:0 2px;display:inline-block;
+  }
+  .menufoot{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  a.iconbtn{text-decoration:none;display:inline-block}
+
+  /* ─── LETTER CARD ─── */
+  #intro{
+    align-items:center;justify-content:center;text-align:center;
+    gap:clamp(12px,2.4vh,28px);padding:24px;cursor:pointer;
+  }
+  #intro .eyebrow{
+    font-family:var(--mono);font-size:clamp(12px,1.2vw,14px);letter-spacing:.14em;text-transform:uppercase;
+    color:var(--dim);
+  }
+  #introLetter{
+    font-family:var(--display);font-size:min(46vh,44vw);line-height:.9;
+    color:var(--red);
+    animation:letterIn .7s cubic-bezier(.2,.9,.25,1) both;
+  }
+  @keyframes letterIn{
+    from{opacity:0;transform:scale(.84) translateY(16px);filter:blur(9px)}
+    to{opacity:1;transform:none;filter:none}
+  }
+  #introRule{font-size:clamp(17px,2.1vw,26px);max-width:30ch;line-height:1.35;text-wrap:balance;font-weight:500}
+  #introRule b{color:var(--red);font-family:var(--display);font-weight:400;font-size:1.15em}
+  .go{font-family:var(--mono);color:var(--dim);font-size:13px;animation:pulse 2.2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+
+  /* ─── PLAY ─── */
+  #play{cursor:pointer}
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:clamp(12px,2.2vh,22px) clamp(16px,3vw,38px);
+  }
+  .topleft{display:flex;align-items:center;gap:13px}
+  .badge{
+    font-family:var(--display);
+    width:clamp(38px,4vw,52px);height:clamp(38px,4vw,52px);
+    display:grid;place-items:center;border-radius:50%;
+    background:var(--red);color:#fff;font-size:clamp(20px,2.2vw,28px);
+  }
+  .topmeta{display:flex;flex-direction:column;gap:2px;text-align:left}
+  .topmeta .t1{font-family:var(--mono);font-size:11.5px;color:var(--dim);letter-spacing:.06em;text-transform:uppercase}
+  .topmeta .t2{font-family:var(--mono);font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+  .pips{display:flex;gap:5px;flex-wrap:wrap;max-width:40vw;justify-content:flex-end}
+  .pip{width:20px;height:4px;border-radius:2px;background:var(--line);transition:background .3s ease}
+  .pip.seen{background:var(--blue)}
+  .pip.now{background:var(--red)}
+
+  .stage{
+    flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:clamp(16px,3vh,34px);
+    padding:0 clamp(16px,4vw,48px) clamp(8px,1.4vh,16px);text-align:center;
+  }
+  .prompt{
+    font-family:var(--sans);font-weight:500;
+    font-size:clamp(26px,4.1vw,62px);line-height:1.18;max-width:26ch;
+    text-wrap:balance;
+    animation:wordIn .38s cubic-bezier(.2,.9,.25,1) both;
+  }
+  @keyframes wordIn{
+    from{opacity:0;transform:translateY(20px) scale(.98)}
+    to{opacity:1;transform:none}
+  }
+  .timerwrap{position:relative;width:clamp(76px,9.2vh,112px);height:clamp(76px,9.2vh,112px);flex:0 0 auto}
+  .timerwrap svg{transform:rotate(-90deg);width:100%;height:100%}
+  .track{fill:none;stroke:var(--line);stroke-width:7}
+  .prog{fill:none;stroke:var(--cream);stroke-width:7;stroke-linecap:round;
+        stroke-dasharray:339.29;stroke-dashoffset:0}
+  .secs{
+    position:absolute;inset:0;display:grid;place-items:center;
+    font-family:var(--display);font-size:clamp(28px,3.4vh,44px);
+    font-variant-numeric:tabular-nums;color:var(--cream);
+  }
+  .timerwrap.paused .secs{color:var(--dim)!important}
+  .timerwrap.paused .prog{stroke:var(--dim)!important}
+
+  .answer{
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+    min-height:clamp(96px,12vh,150px);justify-content:center;
+  }
+  .answer .entry{
+    display:flex;align-items:baseline;gap:clamp(10px,1.4vw,20px);flex-wrap:wrap;justify-content:center;
+    animation:answerIn .45s cubic-bezier(.16,1,.3,1) both;
+  }
+  @keyframes answerIn{
+    from{opacity:0;transform:translateY(14px) scale(.93);filter:blur(7px)}
+    to{opacity:1;transform:none;filter:none}
+  }
+  .answer .word{
+    font-family:var(--display);font-weight:400;text-transform:uppercase;
+    font-size:clamp(40px,7.4vw,110px);line-height:1;letter-spacing:.01em;color:var(--white);
+  }
+  .answer .pos{
+    font-family:var(--mono);font-weight:500;
+    font-size:clamp(14px,1.6vw,22px);color:var(--blue);
+  }
+  .answer .rule{
+    width:clamp(80px,12vw,200px);height:3px;border-radius:2px;background:var(--blue);opacity:.8;
+    animation:answerIn .5s .06s cubic-bezier(.16,1,.3,1) both;
+  }
+
+  /* ─── SCORES ─── */
+  .scorebar{
+    display:flex;align-items:center;justify-content:center;gap:clamp(8px,1.2vw,16px);
+    padding:0 20px clamp(8px,1.4vh,14px);flex-wrap:wrap;
+  }
+  .team{
+    display:flex;align-items:center;gap:10px;
+    background:var(--ink-soft);border:1px solid var(--line);
+    border-radius:999px;padding:5px 7px 5px 16px;
+  }
+  .team .nm{font-family:var(--mono);font-size:12px;color:var(--dim);letter-spacing:.06em;text-transform:uppercase}
+  .team .sc{
+    font-family:var(--display);font-size:22px;line-height:1;min-width:1.4ch;
+    font-variant-numeric:tabular-nums;color:var(--white);
+  }
+  .team .plus{
+    appearance:none;border:0;cursor:pointer;
+    width:28px;height:28px;border-radius:50%;
+    background:var(--panel);color:var(--white);
+    font-family:var(--sans);font-size:16px;line-height:1;
+    display:grid;place-items:center;
+    transition:background .15s,color .15s;
+  }
+  .team .plus:hover,.team .plus:focus-visible{background:var(--red);color:#fff;outline:none}
+  .team.lead{border-color:var(--red)}
+  .team.lead .sc{color:var(--red)}
+
+  .footbar{
+    display:flex;align-items:center;justify-content:center;gap:clamp(8px,1.6vw,18px);
+    padding:0 20px clamp(12px,2.2vh,22px);
+    color:var(--dim);font-size:12.5px;flex-wrap:wrap;
+  }
+  .footbar span{white-space:nowrap}
+  .iconbtn{
+    appearance:none;background:transparent;border:1px solid var(--line);
+    color:var(--dim);border-radius:999px;padding:8px 14px;
+    font-family:var(--mono);font-size:12px;cursor:pointer;
+    transition:color .15s,border-color .15s;
+  }
+  .iconbtn:hover,.iconbtn:focus-visible{color:var(--white);border-color:var(--red);outline:none}
+
+  /* ─── ROUND END ─── */
+  #done{align-items:center;justify-content:center;text-align:center;gap:clamp(16px,2.8vh,32px);padding:24px}
+  #doneTitle{
+    font-family:var(--display);font-weight:400;text-transform:uppercase;
+    font-size:clamp(36px,6vw,80px);line-height:1;margin:0;
+  }
+  #doneSub{font-family:var(--mono);color:var(--dim);font-size:14px;margin:0}
+  .standings{display:flex;gap:clamp(10px,1.6vw,18px);flex-wrap:wrap;justify-content:center}
+  .standing{
+    background:var(--cream);color:var(--text-dark);border:2px solid transparent;border-radius:24px;
+    padding:16px 24px;display:flex;flex-direction:column;gap:6px;min-width:120px;
+  }
+  .standing .nm{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#6d6754}
+  .standing .sc{font-family:var(--display);font-size:40px;line-height:1;font-variant-numeric:tabular-nums}
+  .standing.lead{border-color:var(--red)}
+  .standing.lead .sc{color:var(--red)}
+
+  .btnrow{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+  .btn{
+    appearance:none;font-family:var(--sans);font-weight:600;font-size:15px;
+    padding:13px 24px;border-radius:999px;cursor:pointer;border:1px solid var(--line);
+    background:var(--ink-soft);color:var(--white);
+    transition:transform .15s ease,border-color .15s ease,background .15s ease;
+  }
+  .btn:hover,.btn:focus-visible{transform:translateY(-2px);border-color:var(--red);outline:none}
+  .btn.primary{background:var(--red);color:#fff;border-color:var(--red)}
+  .btn.primary:hover{background:var(--red-deep);border-color:var(--red-deep)}
+
+  /* ─── FULLSCREEN ─── */
+  #fsBtn{
+    position:fixed;top:14px;right:14px;z-index:5;
+    appearance:none;background:rgba(22,21,19,.85);
+    border:1px solid var(--line);color:var(--dim);
+    border-radius:999px;padding:8px 14px;
+    font-family:var(--mono);font-size:12px;cursor:pointer;
+    display:flex;align-items:center;gap:8px;backdrop-filter:blur(6px);
+    transition:opacity .25s,color .15s,border-color .15s;
+  }
+  #fsBtn:hover,#fsBtn:focus-visible{color:var(--white);border-color:var(--red);outline:none;opacity:1}
+  #fsBtn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  #fsBtn .exit{display:none}
+  body.fs #fsBtn .enter{display:none}
+  body.fs #fsBtn .exit{display:inline}
+  body.playing #fsBtn{top:auto;bottom:13px;opacity:.3}
+  body.playing #fsBtn:hover,body.playing #fsBtn:focus-visible{opacity:1}
+
+  #fsNote{
+    position:fixed;top:56px;right:14px;z-index:5;
+    background:var(--cream);color:var(--text-dark);
+    border-radius:14px;padding:10px 14px;font-size:13px;line-height:1.5;
+    max-width:min(300px,80vw);opacity:0;pointer-events:none;transition:opacity .3s ease;
+  }
+  #fsNote.show{opacity:1}
+  body.playing #fsNote{top:auto;bottom:56px}
+  @media (max-width:700px){ body.playing #fsBtn span{display:none} }
+  /* phones: let the round menu scroll instead of being cut off */
+  @media (max-width:700px), (max-height:620px){ body{overflow:auto} }
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  }
+</style>
+</head>
+<body>
+<div id="glow"></div>
+
+<button id="fsBtn" type="button" title="Fullscreen (F)">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <polyline class="enter" points="4 9 4 4 9 4"></polyline>
+    <polyline class="enter" points="15 4 20 4 20 9"></polyline>
+    <polyline class="enter" points="20 15 20 20 15 20"></polyline>
+    <polyline class="enter" points="9 20 4 20 4 15"></polyline>
+    <polyline class="exit" points="9 4 9 9 4 9"></polyline>
+    <polyline class="exit" points="20 9 15 9 15 4"></polyline>
+    <polyline class="exit" points="15 20 15 15 20 15"></polyline>
+    <polyline class="exit" points="4 15 9 15 9 20"></polyline>
+  </svg>
+  <span class="enter">Fullscreen</span>
+  <span class="exit">Exit</span>
+</button>
+<div id="fsNote"></div>
+
+<div id="app">
+
+  <section class="screen active" id="menu">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:14px">
+      <div class="kicker"><span class="dot"></span><span class="long">From Thinking to Speaking · </span><span class="short">FTS · </span>Public Speaking</div>
+      <div class="kicker sub">Team word game · 8 rounds · 80 words</div>
+      <h1>Synonym <em>Sprint</em></h1>
+      <p class="lede">Read the meaning out loud. Each team shouts a word that means the same and <b>starts with the round's letter</b>. Fifteen seconds per word, then the answer appears by itself.</p>
+    </div>
+
+    <div class="rounds" id="roundList"></div>
+
+    <p class="hint">
+      <kbd>Space</kbd> reveal / next &nbsp;·&nbsp; <kbd>←</kbd> <kbd>→</kbd> back / forward &nbsp;·&nbsp; <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> give a point<br>
+      <kbd>P</kbd> pause &nbsp;·&nbsp; <kbd>F</kbd> fullscreen &nbsp;·&nbsp; <kbd>Esc</kbd> back to rounds
+    </p>
+    <div class="menufoot"><a class="iconbtn back" href="../fts-library#public-speaking">← FTS Library</a>
+    <button class="iconbtn" id="resetBtn" type="button">Reset scores and rounds</button></div>
+  </section>
+
+  <section class="screen" id="intro">
+    <div class="eyebrow" id="introEyebrow">Round 1 of 8 · 10 words</div>
+    <div id="introLetter">B</div>
+    <div id="introRule">Every answer starts with&nbsp;<b id="introLetterInline">B</b></div>
+    <div class="go">Space or click to start</div>
+  </section>
+
+  <section class="screen" id="play">
+    <div class="topbar">
+      <div class="topleft">
+        <div class="badge" id="playBadge">B</div>
+        <div class="topmeta">
+          <div class="t1">Answers start with <span id="playLetterName">B</span></div>
+          <div class="t2"><span id="playPos">1</span> / <span id="playTotal">10</span></div>
+        </div>
+      </div>
+      <div class="pips" id="pips"></div>
+    </div>
+
+    <div class="stage">
+      <div class="prompt" id="promptWord">Meaning</div>
+
+      <div class="timerwrap" id="timerWrap">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="track" cx="60" cy="60" r="54"></circle>
+          <circle class="prog" id="progRing" cx="60" cy="60" r="54"></circle>
+        </svg>
+        <div class="secs" id="secs">15</div>
+      </div>
+
+      <div class="answer" id="answerBox"></div>
+    </div>
+
+    <div class="scorebar" id="scorebar"></div>
+
+    <div class="footbar">
+      <span><kbd>Space</kbd> reveal / next</span>
+      <span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> point</span>
+      <button class="iconbtn" id="pauseBtn" type="button">Pause (P)</button>
+      <button class="iconbtn" id="soundBtn" type="button">Sound: on</button>
+      <button class="iconbtn" id="menuBtn" type="button">Rounds (Esc)</button>
+    </div>
+  </section>
+
+  <section class="screen" id="done">
+    <h2 id="doneTitle">Round B complete</h2>
+    <p id="doneSub">10 words done</p>
+    <div class="standings" id="standings"></div>
+    <div class="btnrow">
+      <button class="btn primary" id="nextRoundBtn" type="button">Next round →</button>
+      <button class="btn" id="againBtn" type="button">Replay this round</button>
+      <button class="btn" id="toMenuBtn" type="button">Back to rounds</button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  const SECONDS = 15;
+
+  const ROUNDS = [
+    { letter:"B", pairs:[
+      ["Wide from side to side","broad","adj."],
+      ["Start","begin","v."],
+      ["Confident and not afraid to take risks","bold","adj."],
+      ["Short, only a few words","brief","adj."],
+      ["Shining, full of light","bright","adj."],
+      ["Construct","build","v."],
+      ["Very lovely to look at","beautiful","adj."],
+      ["Annoy someone slightly","bother","v."],
+      ["Dull, not interesting","boring","adj."],
+      ["Extremely intelligent","brilliant","adj."]
+    ]},
+    { letter:"F", pairs:[
+      ["Quick","fast","adj."],
+      ["Known by many people","famous","adj."],
+      ["Repair","fix","v."],
+      ["End, complete","finish","v."],
+      ["Kind and easy to talk to","friendly","adj."],
+      ["Making you laugh","funny","adj."],
+      ["Direct and open, saying exactly what you think","frank","adj."],
+      ["Feeling fear","frightened","adj."],
+      ["Lucky","fortunate","adj."],
+      ["Easily broken","fragile","adj."]
+    ]},
+    { letter:"S", pairs:[
+      ["Little","small","adj."],
+      ["Odd, unusual","strange","adj."],
+      ["Not weak","strong","adj."],
+      ["Completely quiet, no sound","silent","adj."],
+      ["Afraid","scared","adj."],
+      ["Easy, not complicated","simple","adj."],
+      ["Not enough of it, hard to find","scarce","adj."],
+      ["Keep something for later","save","v."],
+      ["Very serious or harsh","severe","adj."],
+      ["Refusing to change your mind","stubborn","adj."]
+    ]},
+    { letter:"C", pairs:[
+      ["Quiet and relaxed","calm","adj."],
+      ["Not expensive","cheap","adj."],
+      ["Smart, quick to learn","clever","adj."],
+      ["Right, with no mistakes","correct","adj."],
+      ["Near","close","adj."],
+      ["Pick one of several","choose","v."],
+      ["Sure about something","certain","adj."],
+      ["Careful to avoid risk","cautious","adj."],
+      ["Wanting to know more","curious","adj."],
+      ["Very unkind, enjoying other people's pain","cruel","adj."]
+    ]},
+    { letter:"H", pairs:[
+      ["Pleased and cheerful","happy","adj."],
+      ["Difficult","hard","adj."],
+      ["Assist","help","v."],
+      ["Move fast because there is little time","hurry","v."],
+      ["Enormous","huge","adj."],
+      ["Always telling the truth","honest","adj."],
+      ["Put something out of sight","hide","v."],
+      ["Pause before acting because you cannot decide","hesitate","v."],
+      ["Modest, not thinking you are better than others","humble","adj."],
+      ["Causing damage","harmful","adj."]
+    ]},
+    { letter:"T", pairs:[
+      ["Very small","tiny","adj."],
+      ["Needing rest","tired","adj."],
+      ["Not false","true","adj."],
+      ["Delicious","tasty","adj."],
+      ["Very bad","terrible","adj."],
+      ["Shy and lacking courage","timid","adj."],
+      ["Neat and in order","tidy","adj."],
+      ["Not important at all","trivial","adj."],
+      ["Very firm, not easy to break or damage","tough","adj."],
+      ["Nervous and unable to relax","tense","adj."]
+    ]},
+    { letter:"G", pairs:[
+      ["Very large indeed","gigantic","adj."],
+      ["Feeling joy","glad","adj."],
+      ["Happy to give and share","generous","adj."],
+      ["Soft and careful, not rough","gentle","adj."],
+      ["Say something without being sure","guess","v."],
+      ["Collect in one place","gather","v."],
+      ["Real, not a copy","genuine","adj."],
+      ["Thankful","grateful","adj."],
+      ["Wanting much more than you need","greedy","adj."],
+      ["Dark and sad","gloomy","adj."]
+    ]},
+    { letter:"P", pairs:[
+      ["Having good manners","polite","adj."],
+      ["Strong, with a lot of power","powerful","adj."],
+      ["Pleased with what you did","proud","adj."],
+      ["Good-looking","pretty","adj."],
+      ["Keep safe","protect","v."],
+      ["Get ready","prepare","v."],
+      ["Exact and accurate","precise","adj."],
+      ["Able to wait calmly","patient","adj."],
+      ["Lasting for ever, not temporary","permanent","adj."],
+      ["Trying again and again, never giving up","persistent","adj."]
+    ]}
+  ];
+
+  const TEAMS = ["Team 1", "Team 2", "Team 3"];
+
+  const CIRC = 2 * Math.PI * 54;
+  const $ = function(id){ return document.getElementById(id); };
+  const screens = { menu:$("menu"), intro:$("intro"), play:$("play"), done:$("done") };
+
+  const state = {
+    screen:"menu", round:0, idx:0,
+    revealed:false, paused:false,
+    startedAt:0, elapsed:0, raf:0,
+    sound:true, completed:[], scores:[0,0,0]
+  };
+
+  /* ── sound ── */
+  let ac = null;
+  function audio(){
+    if(!state.sound) return null;
+    try{
+      if(!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+      if(ac.state === "suspended") ac.resume();
+      return ac;
+    }catch(e){ return null; }
+  }
+  function tone(freq, dur, type, vol){
+    const c = audio(); if(!c) return;
+    const o = c.createOscillator(), g = c.createGain();
+    o.type = type || "sine"; o.frequency.value = freq;
+    g.gain.setValueAtTime(0, c.currentTime);
+    g.gain.linearRampToValueAtTime(vol || .07, c.currentTime + .012);
+    g.gain.exponentialRampToValueAtTime(.0001, c.currentTime + dur);
+    o.connect(g); g.connect(c.destination);
+    o.start(); o.stop(c.currentTime + dur + .02);
+  }
+  const tick  = function(){ tone(900, .06, "square", .028); };
+  const chime = function(){ tone(523.25, .15, "triangle", .07); setTimeout(function(){ tone(784, .3, "triangle", .06); }, 90); };
+  const ping  = function(){ tone(1046.5, .12, "sine", .06); };
+
+  /* ── screens ── */
+  function show(name){
+    state.screen = name;
+    for(const k in screens) screens[k].classList.toggle("active", k === name);
+    $("glow").classList.toggle("on", name === "play" || name === "intro");
+    document.body.classList.toggle("playing", name === "play");
+    if(name === "intro") setGlow("rgba(255,69,32,.13)");
+  }
+  function setGlow(c){ $("glow").style.setProperty("--glow-color", c); }
+
+  function buildMenu(){
+    const list = $("roundList");
+    list.innerHTML = "";
+    ROUNDS.forEach(function(r, i){
+      const b = document.createElement("button");
+      b.type = "button";
+      const done = state.completed.indexOf(i) > -1;
+      b.className = "round-btn" + (done ? " done" : "");
+      b.innerHTML = '<span class="glyph">' + r.letter + '</span>' +
+                    '<span class="count">' + (done ? "done" : r.pairs.length + " words") + '</span>';
+      b.addEventListener("click", function(){ openIntro(i); });
+      list.appendChild(b);
+    });
+  }
+
+  /* ── scores ── */
+  function leaders(){
+    const max = Math.max.apply(null, state.scores);
+    return max > 0 ? state.scores.map(function(s){ return s === max; }) : [false,false,false];
+  }
+  function buildScorebar(){
+    const bar = $("scorebar");
+    bar.innerHTML = "";
+    const lead = leaders();
+    TEAMS.forEach(function(name, i){
+      const d = document.createElement("div");
+      d.className = "team" + (lead[i] ? " lead" : "");
+      d.innerHTML = '<span class="nm">' + name + '</span>' +
+                    '<span class="sc">' + state.scores[i] + '</span>';
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "plus";
+      b.textContent = "+";
+      b.title = "Give " + name + " a point (key " + (i + 1) + ")";
+      b.addEventListener("click", function(e){ e.stopPropagation(); addPoint(i); });
+      d.appendChild(b);
+      bar.appendChild(d);
+    });
+  }
+  function addPoint(i){
+    state.scores[i]++;
+    buildScorebar();
+    ping();
+  }
+  function buildStandings(){
+    const wrap = $("standings");
+    wrap.innerHTML = "";
+    const lead = leaders();
+    TEAMS.forEach(function(name, i){
+      const d = document.createElement("div");
+      d.className = "standing" + (lead[i] ? " lead" : "");
+      d.innerHTML = '<span class="nm">' + name + '</span><span class="sc">' + state.scores[i] + '</span>';
+      wrap.appendChild(d);
+    });
+  }
+
+  /* ── flow ── */
+  function openIntro(i){
+    state.round = i; state.idx = 0;
+    const r = ROUNDS[i];
+    $("introEyebrow").textContent = "Round " + (i + 1) + " of " + ROUNDS.length + " · " + r.pairs.length + " words";
+    const L = $("introLetter");
+    L.textContent = r.letter;
+    L.style.animation = "none"; void L.offsetWidth; L.style.animation = "";
+    $("introLetterInline").textContent = r.letter;
+    show("intro");
+  }
+
+  function startRound(){
+    state.idx = 0;
+    show("play");
+    buildPips();
+    buildScorebar();
+    loadWord();
+  }
+
+  function buildPips(){
+    const wrap = $("pips");
+    wrap.innerHTML = "";
+    ROUNDS[state.round].pairs.forEach(function(){
+      const p = document.createElement("div");
+      p.className = "pip";
+      wrap.appendChild(p);
+    });
+  }
+  function paintPips(){
+    const kids = $("pips").children;
+    for(let i = 0; i < kids.length; i++){
+      kids[i].className = "pip" + (i < state.idx ? " seen" : (i === state.idx ? " now" : ""));
+    }
+  }
+
+  let lastTick = SECONDS + 1;
+
+  function loadWord(){
+    const r = ROUNDS[state.round];
+    const pair = r.pairs[state.idx];
+
+    $("playBadge").textContent = r.letter;
+    $("playLetterName").textContent = r.letter;
+    $("playPos").textContent = state.idx + 1;
+    $("playTotal").textContent = r.pairs.length;
+    paintPips();
+
+    const p = $("promptWord");
+    p.textContent = pair[0];
+    p.style.animation = "none"; void p.offsetWidth; p.style.animation = "";
+
+    $("answerBox").innerHTML = "";
+    state.revealed = false;
+    state.paused = false;
+    state.elapsed = 0;
+    state.startedAt = performance.now();
+    $("timerWrap").classList.remove("paused");
+    $("pauseBtn").textContent = "Pause (P)";
+    lastTick = SECONDS + 1;
+    drawTimer(0);
+    loop();
+  }
+
+  function drawTimer(elapsed){
+    const left = Math.max(0, SECONDS - elapsed);
+    const frac = Math.min(1, elapsed / SECONDS);
+    const ring = $("progRing");
+    ring.style.strokeDashoffset = (CIRC * frac).toFixed(2);
+
+    const hot = left <= 5;
+    const color = hot ? "var(--red)" : "var(--cream)";
+    ring.style.stroke = color;
+    $("secs").style.color = color;
+    setGlow(hot ? "rgba(255,69,32,.17)" : "rgba(242,236,221,.06)");
+
+    const shown = Math.ceil(left - 0.0001);
+    $("secs").textContent = left <= 0 ? "0" : shown;
+
+    if(!state.revealed && shown < lastTick && shown <= 3 && shown >= 1){
+      lastTick = shown;
+      tick();
+    }
+  }
+
+  function loop(){
+    cancelAnimationFrame(state.raf);
+    const step = function(now){
+      if(state.screen !== "play" || state.revealed) return;
+      if(!state.paused){
+        state.elapsed = (now - state.startedAt) / 1000;
+        drawTimer(state.elapsed);
+        if(state.elapsed >= SECONDS){ reveal(); return; }
+      }else{
+        state.startedAt = now - state.elapsed * 1000;
+      }
+      state.raf = requestAnimationFrame(step);
+    };
+    state.raf = requestAnimationFrame(step);
+  }
+
+  function reveal(){
+    if(state.revealed) return;
+    state.revealed = true;
+    cancelAnimationFrame(state.raf);
+    drawTimer(SECONDS);
+    setGlow("rgba(63,127,224,.16)");
+    const pair = ROUNDS[state.round].pairs[state.idx];
+    $("answerBox").innerHTML =
+      '<div class="entry"><span class="word">' + pair[1] + '</span>' +
+      '<span class="pos">' + pair[2] + '</span></div>' +
+      '<div class="rule"></div>';
+    chime();
+  }
+
+  function next(){
+    if(state.idx >= ROUNDS[state.round].pairs.length - 1) finishRound();
+    else { state.idx++; loadWord(); }
+  }
+  function prev(){
+    if(state.idx === 0) return;
+    state.idx--; loadWord();
+  }
+
+  function finishRound(){
+    cancelAnimationFrame(state.raf);
+    if(state.completed.indexOf(state.round) === -1) state.completed.push(state.round);
+    const r = ROUNDS[state.round];
+    $("doneTitle").textContent = "Round " + r.letter + " complete";
+    $("doneSub").textContent = r.pairs.length + " words done · " + state.completed.length + " of " + ROUNDS.length + " rounds played";
+    $("nextRoundBtn").style.display = (state.round < ROUNDS.length - 1) ? "" : "none";
+    buildStandings();
+    buildMenu();
+    show("done");
+  }
+
+  function togglePause(){
+    if(state.screen !== "play" || state.revealed) return;
+    state.paused = !state.paused;
+    $("timerWrap").classList.toggle("paused", state.paused);
+    $("pauseBtn").textContent = state.paused ? "Resume (P)" : "Pause (P)";
+  }
+
+  function toMenu(){
+    cancelAnimationFrame(state.raf);
+    buildMenu();
+    show("menu");
+  }
+
+  function advance(){
+    if(state.screen === "intro"){ startRound(); return; }
+    if(state.screen === "play"){
+      if(!state.revealed) reveal(); else next();
+    }
+  }
+
+  /* ── fullscreen ── */
+  let noteTimer = 0;
+  function note(text){
+    const n = $("fsNote");
+    n.textContent = text;
+    n.classList.add("show");
+    clearTimeout(noteTimer);
+    noteTimer = setTimeout(function(){ n.classList.remove("show"); }, 4500);
+  }
+  function fsElement(){ return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  function syncFs(){ document.body.classList.toggle("fs", !!fsElement()); }
+  function toggleFullscreen(){
+    const el = document.documentElement;
+    if(fsElement()){
+      const exit = document.exitFullscreen || document.webkitExitFullscreen;
+      if(exit){ try{ exit.call(document); }catch(e){} }
+      return;
+    }
+    const req = el.requestFullscreen || el.webkitRequestFullscreen;
+    if(!req){ note("This browser will not open fullscreen from here. Press F11 (Windows) or ⌃⌘F (Mac)."); return; }
+    try{
+      const p = req.call(el, { navigationUI:"hide" });
+      if(p && p.catch){
+        p.catch(function(){ note("Fullscreen was blocked here. Open the page in its own tab, or press F11 (Windows) / ⌃⌘F (Mac)."); });
+      }
+    }catch(e){
+      note("Fullscreen was blocked here. Press F11 (Windows) or ⌃⌘F (Mac).");
+    }
+  }
+  document.addEventListener("fullscreenchange", syncFs);
+  document.addEventListener("webkitfullscreenchange", syncFs);
+  $("fsBtn").addEventListener("click", function(e){ e.stopPropagation(); toggleFullscreen(); });
+
+  /* ── wiring ── */
+  $("intro").addEventListener("click", advance);
+  $("play").addEventListener("click", function(e){
+    if(e.target.closest("button")) return;
+    advance();
+  });
+  $("pauseBtn").addEventListener("click", togglePause);
+  $("menuBtn").addEventListener("click", toMenu);
+  $("soundBtn").addEventListener("click", function(){
+    state.sound = !state.sound;
+    $("soundBtn").textContent = "Sound: " + (state.sound ? "on" : "off");
+    if(state.sound) tone(700, .08, "triangle", .05);
+  });
+  $("resetBtn").addEventListener("click", function(){
+    state.scores = [0,0,0];
+    state.completed = [];
+    buildMenu();
+    buildScorebar();
+    $("resetBtn").textContent = "Scores and rounds cleared";
+    setTimeout(function(){ $("resetBtn").textContent = "Reset scores and rounds"; }, 1800);
+  });
+  $("nextRoundBtn").addEventListener("click", function(){
+    if(state.round < ROUNDS.length - 1) openIntro(state.round + 1);
+  });
+  $("againBtn").addEventListener("click", function(){ openIntro(state.round); });
+  $("toMenuBtn").addEventListener("click", toMenu);
+
+  document.addEventListener("keydown", function(e){
+    const k = e.key;
+
+    if(k === "1" || k === "2" || k === "3"){
+      if(state.screen === "play"){ e.preventDefault(); addPoint(parseInt(k, 10) - 1); }
+      return;
+    }
+    if(k === " " || k === "Spacebar" || k === "Enter"){
+      if(document.activeElement && document.activeElement.tagName === "BUTTON" && k === "Enter") return;
+      e.preventDefault();
+      if(state.screen === "done"){ if(state.round < ROUNDS.length - 1) openIntro(state.round + 1); return; }
+      advance();
+      return;
+    }
+    if(k === "ArrowRight"){ e.preventDefault(); if(state.screen === "play") next(); else if(state.screen === "intro") startRound(); }
+    else if(k === "ArrowLeft"){ e.preventDefault(); if(state.screen === "play") prev(); }
+    else if(k === "p" || k === "P"){ e.preventDefault(); togglePause(); }
+    else if(k === "f" || k === "F"){
+      if(e.metaKey || e.ctrlKey || e.altKey) return;
+      e.preventDefault(); toggleFullscreen();
+    }
+    else if(k === "Escape"){
+      if(fsElement()) return;
+      e.preventDefault(); toMenu();
+    }
+  });
+
+  buildMenu();
+  buildScorebar();
+})();
+</script>
+</body>
+</html>
