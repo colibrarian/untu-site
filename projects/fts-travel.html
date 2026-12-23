@@ -1303,6 +1303,10 @@
   .stay-box .ab-links{ display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
   .stay-box .ab-btn{ font-family:'IBM Plex Mono', monospace; font-size:13px; text-decoration:none; padding:10px 16px; border-radius:999px; border:2px solid var(--blue); color:var(--blue-deep); background:#fff; cursor:pointer; }
   .stay-box .ab-btn.solid{ background:var(--blue); color:#fff; }
+  .fts-status{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:0 0 var(--gap); padding:14px 20px;
+    border-radius:var(--r-sm); background:var(--ink-soft); border:1px solid rgba(255,255,255,.12); color:var(--white); font-size:15px; line-height:1.45; }
+  .fts-status b{ font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--cream-deep); white-space:nowrap; }
+  .fts-status a{ color:var(--white); text-decoration:underline; text-underline-offset:3px; }
 </style>
 </head>
 <body>
@@ -1318,19 +1322,19 @@
     <div class="erasmus-tag">Erasmus+ KA153-YOU · Approved by the Latvian National Agency</div>
   </div>
 
-  <nav class="fts-nav" aria-label="FTS infopack pages">
-    <button class="fn-toggle" type="button" aria-expanded="false"><span class="fn-num">04 / 06</span><span class="fn-label">Travel &amp; Money</span><span class="fn-menu">All pages <span class="fn-caret">▾</span></span></button>
+  <nav class="fts-nav" aria-label="FTS pages">
+    <button class="fn-toggle" type="button" aria-expanded="false"><span class="fn-num">05 / 05</span><span class="fn-label">Infopack archive</span><span class="fn-menu">All pages <span class="fn-caret">▾</span></span></button>
     <a href="fts" class="c-red"><span class="fn-num">01</span>Overview</a>
-    <a href="fts-programme" class="c-cream"><span class="fn-num">02</span>Programme</a>
-    <a href="fts-participants" class="c-blue"><span class="fn-num">03</span>Who &amp; Commitments</a>
-    <a href="fts-travel" aria-current="page" class="on c-ink"><span class="fn-num">04</span>Travel &amp; Money</a>
-    <a href="fts-before-you-go" class="c-sand"><span class="fn-num">05</span>Before You Go</a>
-    <a href="fts-library" class="c-mat"><span class="fn-num">06</span>Library</a>
+    <a href="fts-podcast/" class="c-blue"><span class="fn-num">02</span>Podcast</a>
+    <a href="fts-library" class="c-mat"><span class="fn-num">03</span>Library</a>
+    <a href="fts-follow-up" class="c-cream"><span class="fn-num">04</span>Follow-up kit</a>
+    <a href="fts-programme" aria-current="page" class="on c-sand"><span class="fn-num">05</span>Infopack archive</a>
   </nav>
+  <p class="fts-status"><b>Archive · Infopack</b><span>This is the infopack participants read before the training (9–15 November 2026). It stays here for reference. Archive pages: <a href="fts-programme">Programme</a> · <a href="fts-participants">Who &amp; Commitments</a> · <u>Travel &amp; Money</u> · <a href="fts-before-you-go">Before You Go</a>. Training materials are in the <a href="fts-library">Library</a>; partner teams find their tools in the <a href="fts-follow-up">Follow-up kit</a>.</span></p>
   <div class="grid page-travel">
 
     <div class="card page-hero ph-ink">
-      <div class="ph-index">04 <span>/ 06</span></div>
+      <div class="ph-index">Archive <span>· infopack</span></div>
       <h1 class="ph-title">Travel &amp; Money</h1>
       <div class="ph-chips"><a class="ph-chip" href="#getting-here">Getting to Vircava</a><a class="ph-chip" href="#accommodation">🏠 Accommodation</a><a class="ph-chip" href="#budgets">Travel Budgets &amp; Green Travel</a><a class="ph-chip" href="#entry">🛂 Entry requirements</a><a class="ph-chip" href="#reimburse">Reimbursement &amp; Invoicing</a></div>
     </div>
@@ -1571,7 +1575,7 @@
       </details>
     </div>
     <a class="card next-card ph-sand" href="fts-before-you-go">
-      <span class="nc-eyebrow">Next · 05 / 06</span>
+      <span class="nc-eyebrow">Next</span>
       <span class="nc-title">Before You Go</span>
       <span class="nc-arrow">→</span>
     </a>
