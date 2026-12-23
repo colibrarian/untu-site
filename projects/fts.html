@@ -1308,6 +1308,18 @@
     .fts-nav.open > a{ display:flex; padding:13px 14px; font-size:15px; border-radius:14px; }
     .fts-nav.open{ padding-bottom:8px; }
   }
+  /* after the project (23.12) */
+  .pod-cta{ display:flex; flex-direction:column; justify-content:space-between; gap:14px; text-decoration:none; min-height:260px; }
+  .pod-cta .pod-title{ font-family:'Anton', sans-serif; text-transform:uppercase; font-size:clamp(34px,4vw,54px); line-height:1; }
+  .pod-cta .pod-text{ font-size:16px; line-height:1.5; max-width:420px; }
+  .pod-cta .nc-arrow{ font-size:34px; align-self:flex-end; transition:transform .25s ease; }
+  .pod-cta:hover .nc-arrow{ transform:translateX(10px); }
+  .facts{ display:flex; flex-wrap:wrap; gap:10px 28px; }
+  .facts b{ font-family:'Anton', sans-serif; font-weight:400; font-size:26px; margin-right:6px; }
+  a.glance-tag{ text-decoration:none; color:inherit; }
+  .explore-grid.four{ grid-template-columns:repeat(4,1fr); }
+  @media (max-width:980px){ .explore-grid.four{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:560px){ .explore-grid.four{ grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
@@ -1323,14 +1335,13 @@
     <div class="erasmus-tag">Erasmus+ KA153-YOU · Approved by the Latvian National Agency</div>
   </div>
 
-  <nav class="fts-nav" aria-label="FTS infopack pages">
-    <button class="fn-toggle" type="button" aria-expanded="false"><span class="fn-num">01 / 06</span><span class="fn-label">Overview</span><span class="fn-menu">All pages <span class="fn-caret">▾</span></span></button>
+  <nav class="fts-nav" aria-label="FTS pages">
+    <button class="fn-toggle" type="button" aria-expanded="false"><span class="fn-num">01 / 05</span><span class="fn-label">Overview</span><span class="fn-menu">All pages <span class="fn-caret">▾</span></span></button>
     <a href="fts" aria-current="page" class="on c-red"><span class="fn-num">01</span>Overview</a>
-    <a href="fts-programme" class="c-cream"><span class="fn-num">02</span>Programme</a>
-    <a href="fts-participants" class="c-blue"><span class="fn-num">03</span>Who &amp; Commitments</a>
-    <a href="fts-travel" class="c-ink"><span class="fn-num">04</span>Travel &amp; Money</a>
-    <a href="fts-before-you-go" class="c-sand"><span class="fn-num">05</span>Before You Go</a>
-    <a href="fts-library" class="c-mat"><span class="fn-num">06</span>Library</a>
+    <a href="fts-podcast/" class="c-blue"><span class="fn-num">02</span>Podcast</a>
+    <a href="fts-library" class="c-mat"><span class="fn-num">03</span>Library</a>
+    <a href="fts-follow-up" class="c-cream"><span class="fn-num">04</span>Follow-up kit</a>
+    <a href="fts-programme" class="c-sand"><span class="fn-num">05</span>Infopack archive</a>
   </nav>
   <p class="fts-status"><b>Follow-up phase</b><span>The training took place on 9–15 November 2026. Partner teams are now running follow-up activities in their countries. Materials are open in the <a href="fts-library">Library</a>, and the <a href="fts-podcast/">podcast</a> is out.</span></p>
   <div class="grid page-overview">
@@ -1347,23 +1358,14 @@
         <span>👥 18 PARTICIPANTS + 2 TRAINERS</span>
       </div>
     </div>
-    <div id="weather" class="card weather-card g-hero-photo">
-      <div class="weather-head">
-        <div>
-          <h3>Weather in Vircava</h3>
-          <p>8–16 November 2026</p>
-        </div>
-        <span class="weather-status" id="weatherStatus">LOADING…</span>
-      </div>
-      <div class="weather-days" id="weatherDays">
-        <!-- populated by JS -->
-      </div>
-      <div class="weather-note" id="weatherNote">Fetching live forecast…</div>
-    </div>
+    <a class="card pod-cta ph-blue g-hero-photo" href="fts-podcast/">
+      <span class="nc-eyebrow">Main result · 6 episodes</span>
+      <span class="pod-title">The FTS Podcast</span>
+      <span class="pod-text">Six episodes recorded by the participants in Vircava. Listen for free on Spotify and YouTube.</span>
+      <span class="nc-arrow">→</span>
+    </a>
     <div class="card fee-banner g-fee">
-      <div class="fee-text">
-        <strong>No participation fee.</strong> Accommodation, meals and the educational programme during the eligible project period are covered by the project.
-      </div>
+      <div class="fee-text facts"><span><b>6</b> partner organisations</span><span><b>18</b> participants</span><span><b>7</b> training days</span><span><b>6</b> podcast episodes</span><span><b>1</b> local activity per national team</span></div>
     </div>
     <div class="card orgs-mini g-pillars">
       <div class="orgs-mini-head">
@@ -1398,29 +1400,20 @@
       </div>
     </div>
     <div class="card glance-mini g-location">
-      <div class="glance-mini-head">Programme at a Glance</div>
-      <div class="glance-step">
-        <span class="gs-date">8 NOV 2026</span>
-        <div class="gs-label">Arrival Day</div>
-      </div>
-      <div class="glance-step">
-        <span class="gs-date">9–15 NOV 2026</span>
-        <div class="gs-label">7 Training Days</div>
-      </div>
-      <div class="glance-step">
-        <span class="gs-date">16 NOV 2026</span>
-        <div class="gs-label">Departure Day</div>
-      </div>
-      <div class="glance-tag">9 DAYS TOTAL</div>
+      <div class="glance-mini-head">What we worked on</div>
+      <div class="glance-step"><span class="gs-date">THINK</span><div class="gs-label">Critical thinking &amp; cognitive biases</div></div>
+      <div class="glance-step"><span class="gs-date">CHECK</span><div class="gs-label">Media literacy &amp; fact-checking</div></div>
+      <div class="glance-step"><span class="gs-date">SPEAK</span><div class="gs-label">Public speaking &amp; debates</div></div>
+      <div class="glance-step"><span class="gs-date">CREATE</span><div class="gs-label">Team videos &amp; podcast</div></div>
+      <a class="glance-tag" href="fts-programme#schedule">Full programme in the archive →</a>
     </div>
     <div class="card explore g-gallery">
-      <div class="gallery-head"><h2>Explore the Infopack</h2></div>
-      <div class="explore-grid">
-        <a class="ex-tile ph-cream" href="fts-programme"><span class="ex-num">02</span><span class="ex-title">Programme</span><span class="ex-list"><b>Daily Schedule</b> Objectives · What Will We Actually Do? · Main Project Output · Expected Learning Outcomes · Youthpass</span><span class="nc-arrow">→</span></a>
-        <a class="ex-tile ph-blue" href="fts-participants"><span class="ex-num">03</span><span class="ex-title">Who &amp; Commitments</span><span class="ex-list">Participant Profile · Inclusion Focus · Your Participation Doesn't End With the Training Course</span><span class="nc-arrow">→</span></a>
-        <a class="ex-tile ph-ink" href="fts-travel"><span class="ex-num">04</span><span class="ex-title">Travel &amp; Money</span><span class="ex-list">Getting to Vircava · Travel Budgets &amp; Green Travel · <b>🛂 Entry requirements for third‑country nationals</b> · Reimbursement &amp; Invoicing</span><span class="nc-arrow">→</span></a>
-        <a class="ex-tile ph-sand" href="fts-before-you-go"><span class="ex-num">05</span><span class="ex-title">Before You Go</span><span class="ex-list">Insurance &amp; Health · What to Bring · Intercultural Nights · Preparation · Sustainability</span><span class="nc-arrow">→</span></a>
-        <a class="ex-tile ph-mat" href="fts-library"><span class="ex-num">06</span><span class="ex-title">Library</span><span class="ex-list">Knowledge base: presentations, podcast episodes and videos from the training · Mini‑game: Signal vs Noise</span><span class="nc-arrow">→</span></a>
+      <div class="gallery-head"><h2>Explore the project</h2></div>
+      <div class="explore-grid four">
+        <a class="ex-tile ph-blue" href="fts-podcast/"><span class="ex-num">02</span><span class="ex-title">Podcast</span><span class="ex-list">Six episodes recorded during the training · Spotify · YouTube</span><span class="nc-arrow">→</span></a>
+        <a class="ex-tile ph-mat" href="fts-library"><span class="ex-num">03</span><span class="ex-title">Library</span><span class="ex-list">Open materials: Critical Thinking · Media Literacy · Public Speaking · Podcasting · Youth Work</span><span class="nc-arrow">→</span></a>
+        <a class="ex-tile ph-cream" href="fts-follow-up"><span class="ex-num">04</span><span class="ex-title">Follow-up kit</span><span class="ex-list">For partner teams: Reflection · Local activity · Reimbursement · Caption &amp; tags</span><span class="nc-arrow">→</span></a>
+        <a class="ex-tile ph-sand" href="fts-programme"><span class="ex-num">05</span><span class="ex-title">Infopack archive</span><span class="ex-list">The original infopack: Programme · Who &amp; Commitments · Travel &amp; Money · Before You Go</span><span class="nc-arrow">→</span></a>
       </div>
     </div>
     <div class="card gallery g-gallery">
@@ -1439,9 +1432,9 @@
         <div class="gallery-item"><img src="https://ik.imagekit.io/fts/location/8.jpg" alt="Vircava location photo 8" loading="lazy"></div>
       </div>
     </div>
-    <a class="card next-card ph-cream" href="fts-programme">
-      <span class="nc-eyebrow">Next · 02 / 06</span>
-      <span class="nc-title">Programme</span>
+    <a class="card next-card ph-blue" href="fts-podcast/">
+      <span class="nc-eyebrow">Next · 02 / 05</span>
+      <span class="nc-title">Podcast</span>
       <span class="nc-arrow">→</span>
     </a>
     <div class="card contacts g-contacts">
@@ -1724,7 +1717,7 @@
     renderWeatherRows(fallback);
   }
 
-  loadWeather();
+  /* weather widget removed 23.12.2026 */
 
   /* ================= SYNC WEATHER CARD HEIGHT TO HERO ================= */
   function syncWeatherHeight(){

@@ -1344,9 +1344,31 @@
     .fts-nav.open > a{ display:flex; padding:13px 14px; font-size:15px; border-radius:14px; }
     .fts-nav.open{ padding-bottom:8px; }
   }
+  /* compact list (23.12) */
+  .page-materials .lib-items:not(.kit-items){ grid-template-columns:repeat(3,1fr); gap:14px; }
+  .page-materials .lib-meta{ padding:14px 16px 16px; }
+  .page-materials .lib-meta h3{ font-size:19px; }
+  .page-materials .lib-meta p{ font-size:13.5px; }
+  @media (max-width:980px){ .page-materials .lib-items:not(.kit-items){ grid-template-columns:1fr 1fr; } }
+  @media (max-width:560px){ .page-materials .lib-items:not(.kit-items){ grid-template-columns:1fr; } }
+  .mat-intro .mi-more{ margin-top:14px; font-size:15px; }
+  .mat-intro .mi-more a{ color:inherit; font-weight:700; }
+  .rule-item{ background:var(--cream); border-radius:var(--r-md); padding:18px 20px; text-decoration:none; color:inherit; display:flex; flex-direction:column; gap:6px; transition:transform .25s ease, box-shadow .25s ease; }
+  .rule-item:hover{ transform:translateY(-2px); box-shadow:0 14px 26px rgba(0,0,0,.10); }
+  .rule-item h3{ font-family:'Anton', sans-serif; font-weight:400; text-transform:uppercase; font-size:19px; line-height:1.1; margin:0; }
+  .rule-item p{ font-size:13.5px; line-height:1.5; margin:0; color:#3a352a; }
+  .pod-strip{ display:flex; justify-content:space-between; align-items:center; gap:14px; margin-top:16px; padding:14px 20px; border-radius:999px;
+    background:var(--ink-soft); color:#fff; text-decoration:none; font-weight:600; font-size:15px; }
+  .pod-strip .ps-go{ font-size:22px; transition:transform .25s ease; }
+  .pod-strip:hover .ps-go{ transform:translateX(6px); }
 </style>
 </head>
 <body>
+<script>
+/* anchors moved to the Follow-up kit (23.12.2026): old links keep working */
+(function(){ var h = location.hash.slice(1);
+  if (['reflection','create-share','kit-caption','kit-tags'].indexOf(h) > -1) location.replace('fts-follow-up#' + h); })();
+</script>
 <div class="wrap">
 
   <div class="topbar">
@@ -1359,45 +1381,28 @@
     <div class="erasmus-tag">Erasmus+ KA153-YOU · Approved by the Latvian National Agency</div>
   </div>
 
-  <nav class="fts-nav" aria-label="FTS infopack pages">
-    <button class="fn-toggle" type="button" aria-expanded="false"><span class="fn-num">06 / 06</span><span class="fn-label">Library</span><span class="fn-menu">All pages <span class="fn-caret">▾</span></span></button>
+  <nav class="fts-nav" aria-label="FTS pages">
+    <button class="fn-toggle" type="button" aria-expanded="false"><span class="fn-num">03 / 05</span><span class="fn-label">Library</span><span class="fn-menu">All pages <span class="fn-caret">▾</span></span></button>
     <a href="fts" class="c-red"><span class="fn-num">01</span>Overview</a>
-    <a href="fts-programme" class="c-cream"><span class="fn-num">02</span>Programme</a>
-    <a href="fts-participants" class="c-blue"><span class="fn-num">03</span>Who &amp; Commitments</a>
-    <a href="fts-travel" class="c-ink"><span class="fn-num">04</span>Travel &amp; Money</a>
-    <a href="fts-before-you-go" class="c-sand"><span class="fn-num">05</span>Before You Go</a>
-    <a href="fts-library" aria-current="page" class="on c-mat"><span class="fn-num">06</span>Library</a>
+    <a href="fts-podcast/" class="c-blue"><span class="fn-num">02</span>Podcast</a>
+    <a href="fts-library" aria-current="page" class="on c-mat"><span class="fn-num">03</span>Library</a>
+    <a href="fts-follow-up" class="c-cream"><span class="fn-num">04</span>Follow-up kit</a>
+    <a href="fts-programme" class="c-sand"><span class="fn-num">05</span>Infopack archive</a>
   </nav>
   <div class="grid page-materials">
 
     <div class="card page-hero ph-mat">
-      <div class="ph-index">06 <span>/ 06</span></div>
+      <div class="ph-index">03 <span>/ 05</span></div>
       <h1 class="ph-title">Library</h1>
-      <div class="ph-chips"><a class="ph-chip" href="#reflection">Reflection</a><a class="ph-chip" href="#critical-thinking">Critical Thinking</a><a class="ph-chip" href="#media-literacy">Media Literacy</a><a class="ph-chip" href="#public-speaking">Public Speaking</a><a class="ph-chip" href="#podcasting">Podcasting</a><a class="ph-chip" href="#create-share">Create &amp; Share</a><a class="ph-chip" href="#youth-work">Youth Work</a></div>
+      <div class="ph-chips"><a class="ph-chip" href="#critical-thinking">Critical Thinking</a><a class="ph-chip" href="#media-literacy">Media Literacy</a><a class="ph-chip" href="#public-speaking">Public Speaking</a><a class="ph-chip" href="#podcasting">Podcasting</a><a class="ph-chip" href="#youth-work">Youth Work</a></div>
     </div>
     <div class="card mat-intro">
-      <div class="mi-eyebrow">Training materials · 9–15 November 2026</div>
+      <div class="mi-eyebrow">Open materials · From the training, 9–15 November 2026</div>
       <h2>Materials from the training</h2>
-      <p>Presentations, podcast episodes, team videos and handouts appear here during the training, sorted by topic.</p>
+      <p>Presentations, guides and games we used in Vircava, sorted by topic. They are free for anyone who works with young people: use them, adapt them, share them.</p>
+      <p class="mi-more">Running a follow-up activity with your national team? Reflection, the caption and the tags for your posts are in the <a href="fts-follow-up">Follow-up kit →</a></p>
     </div>
 
-    <section id="reflection" class="card lib-section">
-      <div class="lib-head">
-        <div class="mi-eyebrow">For every participant · All topics</div>
-        <h2>Reflection</h2>
-      </div>
-      <div class="lib-items">
-        <a class="lib-item" href="fts-reflection/">
-          <div class="lib-thumb"><img src="og/fts-reflection-preview.jpg" alt="Cover: Reflection Guidelines" loading="lazy"></div>
-          <div class="lib-meta">
-            <div class="lib-kind">Guide · one page</div>
-            <h3>Reflection Guidelines</h3>
-            <p>How to look back at the training with your own notes: five steps for one moment, three questions for every topic of the week, the eight Youthpass competences, and reflection after your local activity.</p>
-            <span class="lib-go">Open the guide →</span>
-          </div>
-        </a>
-      </div>
-    </section>
     <section id="critical-thinking" class="card lib-section">
       <div class="lib-head">
         <div class="mi-eyebrow">Section 01</div>
@@ -1526,15 +1531,6 @@
         <h2>Podcasting</h2>
       </div>
       <div class="lib-items">
-        <a class="lib-item" href="fts-podcast/">
-          <div class="lib-thumb"><img src="og/fts-podcast-preview.jpg" alt="Cover: From Thinking to Speaking podcast" loading="lazy"></div>
-          <div class="lib-meta">
-            <div class="lib-kind">Podcast · 6 episodes</div>
-            <h3>From Thinking to Speaking · The Podcast</h3>
-            <p>Six episodes planned, hosted and recorded by international teams during the training: public speaking, cognitive biases, social media, conflict, migration and cultural codes. Listen on Spotify or watch on YouTube.</p>
-            <span class="lib-go">Listen to the episodes →</span>
-          </div>
-        </a>
         <a class="lib-item" href="fts-audacity/">
           <div class="lib-thumb"><img src="og/fts-audacity-preview.jpg" alt="Cover slide: Editing and Enhancing Podcast Audio in Audacity" loading="lazy"></div>
           <div class="lib-meta">
@@ -1554,46 +1550,11 @@
           </div>
         </a>
       </div>
-    </section>
-    <section id="create-share" class="card lib-section">
-      <div class="lib-head">
-        <div class="mi-eyebrow">Section 05 · Tools</div>
-        <h2>Create &amp; Share</h2>
-      </div>
-      <div class="lib-items kit-items">
-        <a class="lib-item" href="fts-team-video/">
-          <div class="lib-thumb"><img src="og/fts-team-video-preview.jpg" alt="Cover slide: One bias, one video" loading="lazy"></div>
-          <div class="lib-meta">
-            <div class="lib-kind">Presentation · 11 slides</div>
-            <h3>One Bias, One Video</h3>
-            <p>Make a short team video: crew roles, a script with AI and fact-checking, vertical or horizontal format, phone settings, microphones, editing, subtitles, and how to publish it.</p>
-            <span class="lib-go">Open the slides →</span>
-          </div>
-        </a>
-        <div class="kit">
-          <div class="lib-kind">Visibility kit · required for every post</div>
-          <h3 style="font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;font-size:22px;line-height:1.1;margin:0">Caption for your posts</h3>
-          <p class="kit-note">Every video, picture or podcast you publish from the training carries this text. Copy it as it is. Only the <mark>yellow paragraph</mark> can be replaced with your own story.</p>
-          <div class="kit-cap" id="kit-caption">
-              <p>🎙 This video/picture/podcast was created by participants of the Erasmus+ training course “From Thinking to Speaking: Critical Thinking, Media Literacy and Podcasting Tools for Youth Workers.”</p>
-              <p>📍 Vircava, Latvia<br>📅 9-15 November 2026</p>
-              <p class="yours">During this international training course, youth workers from six countries came together to explore critical thinking, media literacy, public speaking and podcasting, while developing their communication and creative skills.</p>
-              <p>🌍 Organised by NGO UNTU within the Erasmus+ programme.</p>
-              <p>Project number: 2026-1-LV02-KA153-YOU-000398033</p>
-              <p>Co-funded by the European Union.</p>
-              <p class="fine">*Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union, European Commission or the granting authority (Agency for International Programs for Youth). Neither the European Union nor the granting authority can be held responsible for them.</p>
-              <p>#ErasmusPlus #JSPA</p>
-          </div>
-          <button class="kit-btn" type="button" data-copy="kit-caption">Copy caption</button>
-          <p class="kit-note"><b>Tag everyone and add them as Collaborators.</b> Post on the social network that suits you.</p>
-          <div class="kit-tags" id="kit-tags"><a class="main" href="https://www.instagram.com/fromthinkingtospeaking/" target="_blank" rel="noopener">@fromthinkingtospeaking</a><a href="https://www.instagram.com/ngo_untu/" target="_blank" rel="noopener">@ngo_untu</a><a href="https://www.instagram.com/international.volda/" target="_blank" rel="noopener">@international.volda</a><a href="https://www.instagram.com/lumensa.estonia/" target="_blank" rel="noopener">@lumensa.estonia</a><a href="https://www.instagram.com/alea.spain/" target="_blank" rel="noopener">@alea.spain</a><a href="https://www.instagram.com/asociatiamoldavia/" target="_blank" rel="noopener">@asociatiamoldavia</a><a href="https://www.instagram.com/ofcifr/" target="_blank" rel="noopener">@ofcifr</a></div>
-          <button class="kit-btn" type="button" data-copy="kit-tags">Copy all tags</button>
-        </div>
-      </div>
+      <a class="pod-strip" href="fts-podcast/"><span>Listen to the podcast of our project · 6 episodes recorded during the training</span><span class="ps-go">→</span></a>
     </section>
     <section id="youth-work" class="card lib-section">
       <div class="lib-head">
-        <div class="mi-eyebrow">Section 06 · Method</div>
+        <div class="mi-eyebrow">Section 05 · Method</div>
         <h2>Youth Work</h2>
       </div>
       <div class="lib-items">
@@ -1608,9 +1569,9 @@
         </a>
       </div>
     </section>
-    <a class="card next-card ph-red" href="fts">
-      <span class="nc-eyebrow">Next · 01 / 06</span>
-      <span class="nc-title">Overview</span>
+    <a class="card next-card ph-red" href="fts-follow-up">
+      <span class="nc-eyebrow">Next · 04 / 05</span>
+      <span class="nc-title">Follow-up kit</span>
       <span class="nc-arrow">→</span>
     </a>
     <div class="card contacts g-contacts">
