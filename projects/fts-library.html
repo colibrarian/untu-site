@@ -1357,6 +1357,10 @@
   .rule-item:hover{ transform:translateY(-2px); box-shadow:0 14px 26px rgba(0,0,0,.10); }
   .rule-item h3{ font-family:'Anton', sans-serif; font-weight:400; text-transform:uppercase; font-size:19px; line-height:1.1; margin:0; }
   .rule-item p{ font-size:13.5px; line-height:1.5; margin:0; color:#3a352a; }
+  .pod-strip{ display:flex; justify-content:space-between; align-items:center; gap:14px; margin-top:16px; padding:14px 20px; border-radius:999px;
+    background:var(--ink-soft); color:#fff; text-decoration:none; font-weight:600; font-size:15px; }
+  .pod-strip .ps-go{ font-size:22px; transition:transform .25s ease; }
+  .pod-strip:hover .ps-go{ transform:translateX(6px); }
 </style>
 </head>
 <body>
@@ -1527,15 +1531,6 @@
         <h2>Podcasting</h2>
       </div>
       <div class="lib-items">
-        <a class="lib-item" href="fts-podcast/">
-          <div class="lib-thumb"><img src="og/fts-podcast-preview.jpg" alt="Cover: From Thinking to Speaking podcast" loading="lazy"></div>
-          <div class="lib-meta">
-            <div class="lib-kind">Podcast · 6 episodes</div>
-            <h3>From Thinking to Speaking · The Podcast</h3>
-            <p>Six episodes planned, hosted and recorded by international teams during the training: public speaking, cognitive biases, social media, conflict, migration and cultural codes. Listen on Spotify or watch on YouTube.</p>
-            <span class="lib-go">Listen to the episodes →</span>
-          </div>
-        </a>
         <a class="lib-item" href="fts-audacity/">
           <div class="lib-thumb"><img src="og/fts-audacity-preview.jpg" alt="Cover slide: Editing and Enhancing Podcast Audio in Audacity" loading="lazy"></div>
           <div class="lib-meta">
@@ -1555,6 +1550,7 @@
           </div>
         </a>
       </div>
+      <a class="pod-strip" href="fts-podcast/"><span>Listen to the podcast of our project · 6 episodes recorded during the training</span><span class="ps-go">→</span></a>
     </section>
     <section id="youth-work" class="card lib-section">
       <div class="lib-head">
