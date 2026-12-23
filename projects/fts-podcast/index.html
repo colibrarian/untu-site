@@ -84,23 +84,73 @@ footer{margin-top:28px; color:var(--muted); line-height:1.6;}
   .ep{gap:14px; padding:14px;}
   .funding{flex-direction:column; align-items:flex-start;}
 }
-.fts-nav{position:sticky; top:10px; z-index:50; display:flex; gap:6px; padding:6px; margin:0 0 18px; border-radius:999px;
-  background:rgba(22,21,19,.88); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); width:max-content; max-width:100%;
-  font:600 14px/1 'Figtree', system-ui, sans-serif;}
-.fts-nav a{display:flex; align-items:center; gap:8px; padding:10px 16px; border-radius:999px; color:#d9d4c4; text-decoration:none; white-space:nowrap;}
-.fts-nav a:hover{background:#2a2823; color:#fff;}
-.fts-nav a.on{background:#3f7fe0; color:#fff;}
-.fts-nav .fn-num{font:500 11px/1 'JetBrains Mono', ui-monospace, monospace; opacity:.6;}
-@media (max-width:760px){ .fts-nav{border-radius:22px; width:100%; overflow-x:auto; scrollbar-width:none;} .fts-nav a{padding:9px 13px; font-size:13px;} }
 </style>
+<!-- fts-head -->
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* same header as the other FTS pages (copied from projects/fts.html) */
+body{background:#0b0b0a; background-image:radial-gradient(circle at 1px 1px, rgba(255,255,255,0.05) 1px, transparent 0); background-size:22px 22px; padding:28px;}
+.fts-top{max-width:1280px; margin:0 auto; line-height:normal;}
+.topbar{display:flex; justify-content:space-between; align-items:center; padding:4px 6px 26px 6px; flex-wrap:wrap; gap:12px;}
+.topbar .brandline{display:flex; align-items:center; gap:12px; font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:#c8c4b6; line-height:1.3;}
+.topbar .dot{width:7px; height:7px; border-radius:50%; background:#ff4520; flex:0 0 auto;}
+.topbar-left{display:flex; align-items:center; gap:16px; min-width:0;}
+.home-logo{flex:0 0 auto; display:flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:50%;}
+.home-logo img{width:100%; height:100%; object-fit:contain; display:block;}
+.erasmus-tag{font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:.08em; color:#8f8b7d; text-transform:uppercase;}
+.fts-nav{position:sticky; top:10px; z-index:50; display:flex; gap:6px; flex-wrap:wrap; padding:6px; margin:0 0 18px max(0px, calc((100% - 1280px) / 2)); border-radius:999px;
+  background:rgba(22,21,19,.82); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border:1px solid #2a2823; width:max-content; max-width:100%; font-family:'Space Grotesk', sans-serif; line-height:normal;}
+.fts-nav a{display:flex; align-items:center; gap:8px; padding:10px 16px; border-radius:999px; color:#d9d4c4; text-decoration:none; font-weight:600; font-size:14px; white-space:nowrap; transition:background .2s ease, color .2s ease;}
+.fts-nav a:hover{background:#2a2823; color:#fff;}
+.fts-nav .fn-num{font-family:'IBM Plex Mono', monospace; font-size:11px; opacity:.6;}
+.fts-nav a.on.c-blue{background:#3f7fe0; color:#fff;}
+.fts-nav a.on .fn-num{opacity:.85;}
+.fts-status{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:0 0 18px; padding:14px 20px; border-radius:14px; background:#161513; border:1px solid rgba(255,255,255,.12);
+  color:#fbfbf6; font:15px/1.45 'Space Grotesk', sans-serif;}
+.fts-status b{font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:#e4dcc4; white-space:nowrap;}
+.fts-status a{color:#fbfbf6; text-decoration:underline; text-underline-offset:3px;}
+.wrap{max-width:1280px; background:var(--paper); border-radius:34px; padding:28px 40px 64px;}
+.fn-toggle{display:none;}
+@media (max-width:1100px), (max-height:520px){
+  .fts-nav{display:block; width:100%; border-radius:22px; padding:6px; overflow:visible; margin-left:0;}
+  .fn-toggle{display:flex; align-items:center; gap:10px; width:100%; font:600 15px 'Space Grotesk', sans-serif; color:#fff; background:transparent; border:none; padding:10px 12px; cursor:pointer; text-align:left;}
+  .fn-toggle .fn-num{opacity:.7;}
+  .fn-toggle .fn-label{flex:1;}
+  .fn-toggle .fn-menu{font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; display:inline-flex; align-items:center; gap:6px; background:#ff4520; color:#fff; padding:7px 12px; border-radius:999px;}
+  .fn-toggle .fn-caret{transition:transform .2s ease; display:inline-block;}
+  .fts-nav.open .fn-caret{transform:rotate(180deg);}
+  .fts-nav > a{display:none;}
+  .fts-nav.open > a{display:flex; padding:13px 14px; font-size:15px; border-radius:14px;}
+  .fts-nav.open{padding-bottom:8px;}
+}
+@media (max-width:700px){ body{padding:16px;} .wrap{padding:20px 18px 48px; border-radius:24px;} }
+</style>
+<!-- /fts-head -->
 </head>
 <body>
-<div class="wrap">
-  <nav class="fts-nav" aria-label="FTS pages"><a href="../fts"><span class="fn-num">01</span>Overview</a><a href="./" aria-current="page" class="on"><span class="fn-num">02</span>Podcast</a><a href="../fts-library"><span class="fn-num">03</span>Library</a><a href="../fts-follow-up"><span class="fn-num">04</span>Follow-up kit</a><a href="../fts-programme"><span class="fn-num">05</span>Infopack archive</a></nav>
-  <div class="bar mono">
-    <span><span class="rec"></span>From Thinking to Speaking · Podcast</span>
+<!-- fts-head -->
+<div class="fts-top">
+  <div class="topbar">
+    <div class="topbar-left">
+      <a class="home-logo" href="https://untu.ngo/" aria-label="Back to UNTU main page" title="Back to untu.ngo">
+        <img src="https://ik.imagekit.io/xshkpkf2i/Untu/logo%20untu.png" alt="UNTU logo">
+      </a>
+      <div class="brandline"><span class="dot"></span> From Thinking to Speaking: Critical Thinking, Media Literacy and Podcasting Tools for Youth Workers</div>
+    </div>
+    <div class="erasmus-tag">Erasmus+ KA153-YOU · Approved by the Latvian National Agency</div>
   </div>
-
+</div>
+<nav class="fts-nav" aria-label="FTS pages">
+    <button class="fn-toggle" type="button" aria-expanded="false"><span class="fn-num">02 / 05</span><span class="fn-label">Podcast</span><span class="fn-menu">All pages <span class="fn-caret">▾</span></span></button>
+    <a href="../fts" class="c-red"><span class="fn-num">01</span>Overview</a>
+    <a href="./" aria-current="page" class="on c-blue"><span class="fn-num">02</span>Podcast</a>
+    <a href="../fts-library" class="c-mat"><span class="fn-num">03</span>Library</a>
+    <a href="../fts-follow-up" class="c-cream"><span class="fn-num">04</span>Follow-up kit</a>
+    <a href="../fts-programme" class="c-sand"><span class="fn-num">05</span>Infopack archive</a>
+</nav>
+<div class="fts-top"><p class="fts-status"><b>Follow-up phase</b><span>The training took place on 9–15 November 2026. Partner teams are now running follow-up activities in their countries. Materials are open in the <a href="../fts-library">Library</a>, and the podcast is out.</span></p></div>
+<!-- /fts-head -->
+<div class="wrap">
   <header class="hero">
     <div>
       <p class="onair mono"><b></b>On air · 6 episodes</p>
@@ -231,5 +281,12 @@ footer{margin-top:28px; color:var(--muted); line-height:1.6;}
   }
 }
 </script>
+<!-- fts-head -->
+<script>
+(function(){ var nav = document.querySelector('.fts-nav'), btn = nav && nav.querySelector('.fn-toggle'); if(!btn) return;
+  btn.addEventListener('click', function(e){ e.stopPropagation(); var o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o); });
+  document.addEventListener('click', function(e){ if(!nav.contains(e.target)){ nav.classList.remove('open'); btn.setAttribute('aria-expanded', false); } }); })();
+</script>
+<!-- /fts-head -->
 </body>
 </html>
