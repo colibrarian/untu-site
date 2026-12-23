@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Podcast · From Thinking to Speaking</title>
+<meta name="description" content="Six episodes recorded by youth workers from across Europe and beyond during the Erasmus+ training course From Thinking to Speaking: public speaking, cognitive biases, social media, conflict, migration and cultural codes.">
+<meta property="og:title" content="From Thinking to Speaking · Podcast">
+<meta property="og:description" content="Six episodes by youth workers from across Europe and beyond. Listen on Spotify or watch on YouTube.">
+<meta property="og:image" content="https://untu.ngo/projects/og/fts-podcast-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* FTS · Podcast. Same paper look as the podcast covers and On Air Together. Built by make-page.py, edit there. */
+:root{color-scheme:light; --paper:#f6f4ee; --ink:#16181d; --soft:#3b3d44; --muted:#7a7c84; --rec:#ff4520; --card:#fff;}
+*{box-sizing:border-box;}
+body{margin:0; background:var(--paper); color:var(--ink); font:17px/1.55 'Figtree', system-ui, sans-serif;}
+.wrap{max-width:920px; margin:0 auto; padding:24px 16px 64px;}
+.mono{font:500 12px/1 'JetBrains Mono', ui-monospace, monospace; letter-spacing:.12em; text-transform:uppercase;}
+.bar{display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; color:var(--muted);}
+.bar a.back{color:var(--ink); text-decoration:none; border:1.5px solid var(--ink); border-radius:999px; padding:.6em 1em; background:#fff;}
+.bar a.back:hover{background:var(--ink); color:#fff;}
+.rec{width:.7em; height:.7em; border-radius:50%; background:var(--rec); display:inline-block; margin-right:.6em;}
+h1,h2{font-family:'Bricolage Grotesque', system-ui, sans-serif; font-weight:800; letter-spacing:-.02em; line-height:1.08; margin:0;}
+.hero{display:grid; grid-template-columns:260px 1fr; gap:32px; align-items:center; margin:44px 0 40px;}
+.hero img{width:100%; height:auto; border:1.5px solid var(--ink); border-radius:16px; box-shadow:0 6px 0 var(--ink); display:block;}
+.eyebrow{display:inline-block; margin:0 0 16px; border:1.5px solid var(--ink); border-radius:999px; padding:.55em .95em; background:#fff; font-weight:600;}
+h1{font-size:clamp(38px, 7vw, 60px);}
+.lead{font-size:19px; color:var(--soft); margin:14px 0 22px; max-width:32em;}
+.pbtns{display:flex; flex-wrap:wrap; gap:10px;}
+.pbtn{display:inline-flex; align-items:center; gap:.6em; padding:.7em 1.1em; border:1.5px solid var(--ink); border-radius:999px; background:#fff; color:var(--ink); text-decoration:none; font-weight:700; font-size:15px;}
+.pbtn i{width:.65em; height:.65em; border-radius:50%; background:var(--ink);}
+.pbtn--spotify i{background:#1ed760;} .pbtn--youtube i{background:#ff0033;} .pbtn--apple i{background:#a855f7;}
+.pbtn:hover{background:var(--ink); color:#fff;}
+.ep{display:grid; grid-template-columns:180px 1fr; gap:24px; background:var(--card); border:1.5px solid var(--ink); border-radius:16px; padding:20px; margin:0 0 16px; box-shadow:0 5px 0 var(--ink);}
+.ep-cover{width:180px; height:180px; border-radius:10px; border:1px solid rgba(0,0,0,.12); display:block;}
+.ep-meta{display:flex; gap:12px; align-items:center; margin-bottom:10px; color:var(--muted);}
+.ep-meta span{font:600 12px/1 'JetBrains Mono', monospace; letter-spacing:.1em; text-transform:uppercase;}
+.ep-n{color:var(--ink); border:1.5px solid var(--ink); border-radius:999px; padding:.4em .75em; box-shadow:inset 0 -3px 0 var(--acc);}
+.ep h2{font-size:clamp(21px, 3.2vw, 26px); margin-bottom:10px;}
+.ep p{margin:0 0 10px; color:var(--soft); font-size:16px;}
+.ep .who{color:var(--ink); font-weight:600; font-size:15px; margin-bottom:14px;}
+.ep .pbtn{font-size:14px; padding:.6em 1em;}
+.funding{display:flex; gap:24px; align-items:center; background:var(--card); border:1.5px solid var(--ink); border-radius:16px; padding:20px; margin-top:32px;}
+.funding img{width:200px; height:auto; flex:none;}
+.funding p{font-size:13.5px; line-height:1.55; color:var(--soft); margin:0 0 8px;}
+.funding .code{color:var(--muted); font-size:11px;}
+footer{margin-top:28px; color:var(--muted); line-height:1.6;}
+@media (max-width:700px){
+  .hero{grid-template-columns:1fr; gap:22px; margin-top:32px;} .hero img{max-width:240px;}
+  .ep{grid-template-columns:1fr; gap:14px; padding:16px;} .ep-cover{width:112px; height:112px;}
+  .funding{flex-direction:column; align-items:flex-start;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar mono">
+    <a class="back" href="../fts-library#podcasting">← FTS Library</a>
+    <span><span class="rec"></span>From Thinking to Speaking · Podcast</span>
+  </div>
+
+  <header class="hero">
+    <img src="img/cover.jpg" alt="From Thinking to Speaking podcast cover" width="260" height="260">
+    <div>
+      <p class="eyebrow mono">Podcast · 6 episodes</p>
+      <h1>From Thinking to Speaking</h1>
+      <p class="lead">A podcast made by youth workers from across Europe and beyond. Small international teams planned, hosted and recorded these episodes during the Erasmus+ training course in Vircava, Latvia, in November 2026. They talk about public speaking, cognitive biases, social media, conflict, migration and cultural codes, in their own words and with their own stories.</p>
+      <div class="pbtns"><a class="pbtn pbtn--spotify" href="#todo-spotify-show" target="_blank" rel="noopener"><i></i>Spotify</a><a class="pbtn pbtn--youtube" href="#todo-youtube-playlist" target="_blank" rel="noopener"><i></i>YouTube</a></div>
+    </div>
+  </header>
+
+  <article class="ep" id="ep1" style="--acc:#f2b705">
+    <img class="ep-cover" src="img/ep1.jpg" alt="Episode 1 cover" width="180" height="180" loading="lazy">
+    <div class="ep-body">
+      <div class="ep-meta"><span class="ep-n">Ep 01</span><span>28:26</span></div>
+      <h2>Hooks, PREP and Hecklers: Learning to Speak in Public</h2>
+      <p>Three youth workers test public-speaking tools on each other, live. Anton explains the PREP model, Dmytro argues that the beaver would be the rudest animal, and Ainhoa defends pineapple (and chocolate) on pizza, which turns into a lesson in handling hostile questions. Plus: should schools collect students&#x27; phones, and tricks against stage fright.</p>
+      <p class="who">With Ainhoa (Spain), Dmytro (Ukraine) and Anton (Estonia).</p>
+      <div class="pbtns"><a class="pbtn pbtn--spotify" href="#todo-spotify-ep1" target="_blank" rel="noopener"><i></i>Listen on Spotify</a><a class="pbtn pbtn--youtube" href="#todo-youtube-ep1" target="_blank" rel="noopener"><i></i>Watch on YouTube</a></div>
+    </div>
+  </article>
+  <article class="ep" id="ep2" style="--acc:#3f7fe0">
+    <img class="ep-cover" src="img/ep2.jpg" alt="Episode 2 cover" width="180" height="180" loading="lazy">
+    <div class="ep-body">
+      <div class="ep-meta"><span class="ep-n">Ep 02</span><span>35:25</span></div>
+      <h2>Thinking Fast and Slow: Biases in Everyday Life and the News</h2>
+      <p>What happens in our heads when we decide fast, and why slow thinking isn&#x27;t free of bias either. Cristina, Samer and Dragoș catch each other&#x27;s biases in real time, from being &quot;bad at maths&quot; to a cancelled trip, and look at how headlines, algorithms and clickbait play on them. It ends with fears that feel common but are rare.</p>
+      <p class="who">With Cristina (Spain), Samer (Syria / Italy) and Dragoș (Romania).</p>
+      <div class="pbtns"><a class="pbtn pbtn--spotify" href="#todo-spotify-ep2" target="_blank" rel="noopener"><i></i>Listen on Spotify</a><a class="pbtn pbtn--youtube" href="#todo-youtube-ep2" target="_blank" rel="noopener"><i></i>Watch on YouTube</a></div>
+    </div>
+  </article>
+  <article class="ep" id="ep3" style="--acc:#ff4520">
+    <img class="ep-cover" src="img/ep3.jpg" alt="Episode 3 cover" width="180" height="180" loading="lazy">
+    <div class="ep-body">
+      <div class="ep-meta"><span class="ep-n">Ep 03</span><span>34:05</span></div>
+      <h2>Debate: Should Children&#x27;s Access to Social Media Be Limited?</h2>
+      <p>A live debate with no moderator. Tyler and Issam argue for limiting children&#x27;s access to social media; Dara argues for free access with parental guidance. Phone-free schools, Australia&#x27;s under-16 law, press freedom, and the question that stays open to the end: who should set the limits?</p>
+      <p class="who">With Tyler, Issam (France) and Dara (Indonesia / Romania).</p>
+      <div class="pbtns"><a class="pbtn pbtn--spotify" href="#todo-spotify-ep3" target="_blank" rel="noopener"><i></i>Listen on Spotify</a><a class="pbtn pbtn--youtube" href="#todo-youtube-ep3" target="_blank" rel="noopener"><i></i>Watch on YouTube</a></div>
+    </div>
+  </article>
+  <article class="ep" id="ep4" style="--acc:#5b4bd6">
+    <img class="ep-cover" src="img/ep4.jpg" alt="Episode 4 cover" width="180" height="180" loading="lazy">
+    <div class="ep-body">
+      <div class="ep-meta"><span class="ep-n">Ep 04</span><span>37:51</span></div>
+      <h2>Conflict Mediation Across Cultures</h2>
+      <p>When does a disagreement become a conflict, and what helps once talking has broken down? Anton moderates Jean Paul and Issam through house rules, a &quot;who didn&#x27;t clean the bathroom&quot; case, direct and indirect cultures from Germany to China and Cameroon, and the BIFF method for answering a hostile message.</p>
+      <p class="who">With Anton (Estonia, host), Jean Paul (Cameroon / France) and Issam (France).</p>
+      <div class="pbtns"><a class="pbtn pbtn--spotify" href="#todo-spotify-ep4" target="_blank" rel="noopener"><i></i>Listen on Spotify</a><a class="pbtn pbtn--youtube" href="#todo-youtube-ep4" target="_blank" rel="noopener"><i></i>Watch on YouTube</a></div>
+    </div>
+  </article>
+  <article class="ep" id="ep5" style="--acc:#2f9e6a">
+    <img class="ep-cover" src="img/ep5.jpg" alt="Episode 5 cover" width="180" height="180" loading="lazy">
+    <div class="ep-body">
+      <div class="ep-meta"><span class="ep-n">Ep 05</span><span>23:05</span></div>
+      <h2>Far From Home: Migration and What We Owe Our Parents</h2>
+      <p>Three participants who live far from where they were born talk about how they left, and about the parents behind them. Samer, Taia and Dara share stories of leaving Syria, Ukraine and Indonesia, of mentors and absent fathers, and end with a simple request to listeners: tell your parents you love them.</p>
+      <p class="who">With Taia (Ukraine / Estonia, host), Samer (Syria / Italy) and Dara (Indonesia / Romania).</p>
+      <div class="pbtns"><a class="pbtn pbtn--spotify" href="#todo-spotify-ep5" target="_blank" rel="noopener"><i></i>Listen on Spotify</a><a class="pbtn pbtn--youtube" href="#todo-youtube-ep5" target="_blank" rel="noopener"><i></i>Watch on YouTube</a></div>
+    </div>
+  </article>
+  <article class="ep" id="ep6" style="--acc:#e04f8f">
+    <img class="ep-cover" src="img/ep6.jpg" alt="Episode 6 cover" width="180" height="180" loading="lazy">
+    <div class="ep-body">
+      <div class="ep-meta"><span class="ep-n">Ep 06</span><span>28:38</span></div>
+      <h2>Two Kisses or Three? Cultural Codes, Careful Words and Consent Online</h2>
+      <p>Two kisses or three? Shoes on or off at the door? Juan Carlos and Pauline compare the small cultural rules that can lead to big misunderstandings, then ask where an opinion ends and hurting someone begins: choosing your words, reading emojis, posting photos without asking and AI-made fakes.</p>
+      <p class="who">With Juan Carlos (Spain) and Pauline (France).</p>
+      <div class="pbtns"><a class="pbtn pbtn--spotify" href="#todo-spotify-ep6" target="_blank" rel="noopener"><i></i>Listen on Spotify</a><a class="pbtn pbtn--youtube" href="#todo-youtube-ep6" target="_blank" rel="noopener"><i></i>Watch on YouTube</a></div>
+    </div>
+  </article>
+
+  <section class="funding" aria-label="Funding">
+    <img src="img/eu-cofunded.png" alt="Co-funded by the European Union">
+    <div>
+      <p>Organised by NGO UNTU within the Erasmus+ programme. Co-funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union, European Commission or the granting authority (Agency for International Programs for Youth). Neither the European Union nor the granting authority can be held responsible for them.</p>
+      <span class="code mono">Erasmus+ · 2026-1-LV02-KA153-YOU-000398033</span>
+    </div>
+  </section>
+
+  <footer class="mono">From Thinking to Speaking · Erasmus+ training course · Vircava, Latvia · 9–15 November 2026</footer>
+</div>
+</body>
+</html>
