@@ -35,8 +35,13 @@ h1{font-size:clamp(38px, 7vw, 60px);}
 .pbtn i{width:.65em; height:.65em; border-radius:50%; background:var(--ink);}
 .pbtn--spotify i{background:#1ed760;} .pbtn--youtube i{background:#ff0033;} .pbtn--apple i{background:#a855f7;}
 .pbtn:hover{background:var(--ink); color:#fff;}
-.ep{display:grid; grid-template-columns:180px 1fr; gap:24px; background:var(--card); border:1.5px solid var(--ink); border-radius:16px; padding:20px; margin:0 0 16px; box-shadow:0 5px 0 var(--ink);}
-.ep-cover{width:180px; height:180px; border-radius:10px; border:1px solid rgba(0,0,0,.12); display:block;}
+.ep{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); align-items:start; gap:24px; background:var(--card); border:1.5px solid var(--ink); border-radius:16px; padding:20px; margin:0 0 16px; box-shadow:0 5px 0 var(--ink);}
+.yt{position:relative; display:block; aspect-ratio:16/9; border-radius:10px; overflow:hidden; border:1.5px solid var(--ink); background:#000;}
+.yt img, .yt iframe{position:absolute; inset:0; width:100%; height:100%; border:0; display:block; object-fit:cover;}
+.play{position:absolute; left:50%; top:50%; width:68px; height:48px; margin:-24px 0 0 -34px; border-radius:14px; background:var(--ink); transition:background .15s;}
+.play::after{content:""; position:absolute; left:27px; top:14px; border-style:solid; border-width:10px 0 10px 17px; border-color:transparent transparent transparent #fff;}
+.yt:hover .play, .yt:focus-visible .play{background:#ff0033;}
+.yt:focus-visible{outline:3px solid var(--ink); outline-offset:3px;}
 .ep-meta{display:flex; gap:12px; align-items:center; margin-bottom:10px; color:var(--muted);}
 .ep-meta span{font:600 12px/1 'JetBrains Mono', monospace; letter-spacing:.1em; text-transform:uppercase;}
 .ep-n{color:var(--ink); border:1.5px solid var(--ink); border-radius:999px; padding:.4em .75em; box-shadow:inset 0 -3px 0 var(--acc);}
@@ -51,7 +56,7 @@ h1{font-size:clamp(38px, 7vw, 60px);}
 footer{margin-top:28px; color:var(--muted); line-height:1.6;}
 @media (max-width:700px){
   .hero{grid-template-columns:1fr; gap:22px; margin-top:32px;} .hero img{max-width:240px;}
-  .ep{grid-template-columns:1fr; gap:14px; padding:16px;} .ep-cover{width:112px; height:112px;}
+  .ep{grid-template-columns:1fr; gap:14px; padding:14px;}
   .funding{flex-direction:column; align-items:flex-start;}
 }
 </style>
@@ -74,7 +79,9 @@ footer{margin-top:28px; color:var(--muted); line-height:1.6;}
   </header>
 
   <article class="ep" id="ep1" style="--acc:#f2b705">
-    <img class="ep-cover" src="img/ep1.jpg" alt="Episode 1 cover" width="180" height="180" loading="lazy">
+    <a class="yt" href="https://youtu.be/7EhZ40Z0zEQ" data-id="7EhZ40Z0zEQ" target="_blank" rel="noopener" aria-label="Play episode 1 on this page">
+      <img src="img/ep1-yt.jpg" alt="Episode 1 video" width="960" height="540" loading="lazy"><span class="play" aria-hidden="true"></span>
+    </a>
     <div class="ep-body">
       <div class="ep-meta"><span class="ep-n">Ep 01</span><span>28:26</span></div>
       <h2>Hooks, PREP and Hecklers: Learning to Speak in Public</h2>
@@ -84,7 +91,9 @@ footer{margin-top:28px; color:var(--muted); line-height:1.6;}
     </div>
   </article>
   <article class="ep" id="ep2" style="--acc:#3f7fe0">
-    <img class="ep-cover" src="img/ep2.jpg" alt="Episode 2 cover" width="180" height="180" loading="lazy">
+    <a class="yt" href="https://youtu.be/57NHhHrDLwo" data-id="57NHhHrDLwo" target="_blank" rel="noopener" aria-label="Play episode 2 on this page">
+      <img src="img/ep2-yt.jpg" alt="Episode 2 video" width="960" height="540" loading="lazy"><span class="play" aria-hidden="true"></span>
+    </a>
     <div class="ep-body">
       <div class="ep-meta"><span class="ep-n">Ep 02</span><span>35:25</span></div>
       <h2>Thinking Fast and Slow: Biases in Everyday Life and the News</h2>
@@ -94,7 +103,9 @@ footer{margin-top:28px; color:var(--muted); line-height:1.6;}
     </div>
   </article>
   <article class="ep" id="ep3" style="--acc:#ff4520">
-    <img class="ep-cover" src="img/ep3.jpg" alt="Episode 3 cover" width="180" height="180" loading="lazy">
+    <a class="yt" href="https://youtu.be/2xj5vycS3lk" data-id="2xj5vycS3lk" target="_blank" rel="noopener" aria-label="Play episode 3 on this page">
+      <img src="img/ep3-yt.jpg" alt="Episode 3 video" width="960" height="540" loading="lazy"><span class="play" aria-hidden="true"></span>
+    </a>
     <div class="ep-body">
       <div class="ep-meta"><span class="ep-n">Ep 03</span><span>34:05</span></div>
       <h2>Debate: Should Children&#x27;s Access to Social Media Be Limited?</h2>
@@ -104,7 +115,9 @@ footer{margin-top:28px; color:var(--muted); line-height:1.6;}
     </div>
   </article>
   <article class="ep" id="ep4" style="--acc:#5b4bd6">
-    <img class="ep-cover" src="img/ep4.jpg" alt="Episode 4 cover" width="180" height="180" loading="lazy">
+    <a class="yt" href="https://youtu.be/384GTMViuM8" data-id="384GTMViuM8" target="_blank" rel="noopener" aria-label="Play episode 4 on this page">
+      <img src="img/ep4-yt.jpg" alt="Episode 4 video" width="960" height="540" loading="lazy"><span class="play" aria-hidden="true"></span>
+    </a>
     <div class="ep-body">
       <div class="ep-meta"><span class="ep-n">Ep 04</span><span>37:51</span></div>
       <h2>Conflict Mediation Across Cultures</h2>
@@ -114,7 +127,9 @@ footer{margin-top:28px; color:var(--muted); line-height:1.6;}
     </div>
   </article>
   <article class="ep" id="ep5" style="--acc:#2f9e6a">
-    <img class="ep-cover" src="img/ep5.jpg" alt="Episode 5 cover" width="180" height="180" loading="lazy">
+    <a class="yt" href="https://youtu.be/irGFACicriA" data-id="irGFACicriA" target="_blank" rel="noopener" aria-label="Play episode 5 on this page">
+      <img src="img/ep5-yt.jpg" alt="Episode 5 video" width="960" height="540" loading="lazy"><span class="play" aria-hidden="true"></span>
+    </a>
     <div class="ep-body">
       <div class="ep-meta"><span class="ep-n">Ep 05</span><span>23:05</span></div>
       <h2>Far From Home: Migration and What We Owe Our Parents</h2>
@@ -124,7 +139,9 @@ footer{margin-top:28px; color:var(--muted); line-height:1.6;}
     </div>
   </article>
   <article class="ep" id="ep6" style="--acc:#e04f8f">
-    <img class="ep-cover" src="img/ep6.jpg" alt="Episode 6 cover" width="180" height="180" loading="lazy">
+    <a class="yt" href="https://youtu.be/X_6nUGV8Xws" data-id="X_6nUGV8Xws" target="_blank" rel="noopener" aria-label="Play episode 6 on this page">
+      <img src="img/ep6-yt.jpg" alt="Episode 6 video" width="960" height="540" loading="lazy"><span class="play" aria-hidden="true"></span>
+    </a>
     <div class="ep-body">
       <div class="ep-meta"><span class="ep-n">Ep 06</span><span>28:38</span></div>
       <h2>Two Kisses or Three? Cultural Codes, Careful Words and Consent Online</h2>
@@ -144,5 +161,24 @@ footer{margin-top:28px; color:var(--muted); line-height:1.6;}
 
   <footer class="mono">From Thinking to Speaking · Erasmus+ training course · Vircava, Latvia · 9–15 November 2026</footer>
 </div>
+<script>
+{
+  // Click-to-play: the YouTube player loads only when someone presses play (lighter page, no YouTube cookies before that).
+  for (const a of document.querySelectorAll('.yt')) {
+    a.addEventListener('click', ev => {
+      ev.preventDefault();
+      const f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.id + '?autoplay=1&rel=0';
+      f.title = a.getAttribute('aria-label').replace('Play', 'Video of');
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      f.allowFullscreen = true;
+      const box = document.createElement('div');
+      box.className = 'yt';
+      box.appendChild(f);
+      a.replaceWith(box);
+    });
+  }
+}
+</script>
 </body>
 </html>
