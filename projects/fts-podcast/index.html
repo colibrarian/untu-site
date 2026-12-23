@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Podcast · From Thinking to Speaking</title>
+<title>From Thinking to Speaking Podcast</title>
 <meta name="description" content="Six episodes recorded by youth workers from across Europe and beyond during the Erasmus+ training course From Thinking to Speaking: public speaking, cognitive biases, social media, conflict, migration and cultural codes.">
-<meta property="og:title" content="From Thinking to Speaking · Podcast">
+<meta property="og:title" content="From Thinking to Speaking Podcast">
 <meta property="og:description" content="Six episodes by youth workers from across Europe and beyond. Listen on Spotify or watch on YouTube.">
 <meta property="og:image" content="https://untu.ngo/projects/og/fts-podcast-preview.jpg">
 <meta property="og:image:width" content="1200">
@@ -18,15 +18,38 @@
 :root{color-scheme:light; --paper:#f6f4ee; --ink:#16181d; --soft:#3b3d44; --muted:#7a7c84; --rec:#ff4520; --card:#fff;}
 *{box-sizing:border-box;}
 body{margin:0; background:var(--paper); color:var(--ink); font:17px/1.55 'Figtree', system-ui, sans-serif;}
-.wrap{max-width:920px; margin:0 auto; padding:24px 16px 64px;}
+.wrap{max-width:1240px; margin:0 auto; padding:24px 16px 64px;}
 .mono{font:500 12px/1 'JetBrains Mono', ui-monospace, monospace; letter-spacing:.12em; text-transform:uppercase;}
 .bar{display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; color:var(--muted);}
 .bar a.back{color:var(--ink); text-decoration:none; border:1.5px solid var(--ink); border-radius:999px; padding:.6em 1em; background:#fff;}
 .bar a.back:hover{background:var(--ink); color:#fff;}
 .rec{width:.7em; height:.7em; border-radius:50%; background:var(--rec); display:inline-block; margin-right:.6em;}
 h1,h2{font-family:'Bricolage Grotesque', system-ui, sans-serif; font-weight:800; letter-spacing:-.02em; line-height:1.08; margin:0;}
-.hero{display:grid; grid-template-columns:260px 1fr; gap:32px; align-items:center; margin:44px 0 40px;}
-.hero img{width:100%; height:auto; border:1.5px solid var(--ink); border-radius:16px; box-shadow:0 6px 0 var(--ink); display:block;}
+.hero{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:40px; align-items:center; margin:40px 0 44px;}
+.onair{display:inline-flex; align-items:center; gap:.6em; margin:0 0 18px; padding:.55em .95em; border-radius:999px; background:var(--ink); color:#fff; font-weight:600;}
+.onair b{width:.7em; height:.7em; border-radius:50%; background:var(--rec); animation:blink 1.4s ease-in-out infinite;}
+@keyframes blink{50%{opacity:.25;}}
+.hero h1{font-size:clamp(44px, 6.4vw, 84px); line-height:.98; letter-spacing:-.035em;}
+.hero h1 span{display:block;}
+.stage{position:relative; height:430px;}
+.bub{position:absolute; max-width:62%; padding:14px 18px 16px; background:#fff; color:var(--ink); text-decoration:none; border:1.5px solid var(--ink); border-radius:22px; box-shadow:0 5px 0 var(--ink);
+  font:800 clamp(18px, 2vw, 24px)/1.15 'Bricolage Grotesque', system-ui, sans-serif; letter-spacing:-.01em;
+  opacity:0; transform:scale(.6) translateY(14px); transition:opacity .35s, transform .45s cubic-bezier(.2,1.6,.4,1);}
+.bub.on{opacity:1; transform:none;}
+.bub:hover{background:var(--acc);}
+.bub-ep{display:block; width:max-content; margin:0 0 8px; padding:.35em .65em; font-size:10.5px; border:1.5px solid var(--ink); border-radius:999px; box-shadow:inset 0 -3px 0 var(--acc); background:#fff;}
+.bub::after{content:""; position:absolute; bottom:-11px; width:18px; height:18px; background:inherit; border:1.5px solid var(--ink); border-top:0; border-left:0;}
+.bub[data-slot="0"], .bub[data-slot="2"]{left:0; transform-origin:12% 100%;}
+.bub[data-slot="1"], .bub[data-slot="3"]{right:0; transform-origin:88% 100%;}
+.bub[data-slot="0"]::after, .bub[data-slot="2"]::after{left:28px; transform:rotate(45deg) skew(12deg,12deg);}
+.bub[data-slot="1"]::after, .bub[data-slot="3"]::after{right:28px; transform:rotate(45deg) skew(12deg,12deg);}
+.bub[data-slot="0"]{top:0;} .bub[data-slot="1"]{top:23%;} .bub[data-slot="2"]{top:47%; left:7%;} .bub[data-slot="3"]{top:69%; right:4%;}
+.wave{display:flex; align-items:center; gap:3px; height:56px; margin-top:6px;}
+.wave i{flex:1; height:var(--h); background:#c9cbd2; border-radius:2px; transform-origin:center; animation:eq 1.6s ease-in-out infinite; animation-delay:var(--d);}
+.wave i:nth-child(-n+30){background:var(--ink);}
+.wave i:nth-child(31){background:var(--rec); height:100%; animation:none; flex:none; width:3px;}
+@keyframes eq{50%{transform:scaleY(.35);}}
+@media (prefers-reduced-motion: reduce){ .bub{transition:none;} .wave i, .onair b{animation:none;} }
 .eyebrow{display:inline-block; margin:0 0 16px; border:1.5px solid var(--ink); border-radius:999px; padding:.55em .95em; background:#fff; font-weight:600;}
 h1{font-size:clamp(38px, 7vw, 60px);}
 .lead{font-size:19px; color:var(--soft); margin:14px 0 22px; max-width:32em;}
@@ -35,7 +58,7 @@ h1{font-size:clamp(38px, 7vw, 60px);}
 .pbtn i{width:.65em; height:.65em; border-radius:50%; background:var(--ink);}
 .pbtn--spotify i{background:#1ed760;} .pbtn--youtube i{background:#ff0033;} .pbtn--apple i{background:#a855f7;}
 .pbtn:hover{background:var(--ink); color:#fff;}
-.ep{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); align-items:start; gap:24px; background:var(--card); border:1.5px solid var(--ink); border-radius:16px; padding:20px; margin:0 0 16px; box-shadow:0 5px 0 var(--ink);}
+.ep{display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); align-items:center; gap:28px; background:var(--card); border:1.5px solid var(--ink); border-radius:16px; padding:20px; margin:0 0 16px; box-shadow:0 5px 0 var(--ink);}
 .yt{position:relative; display:block; aspect-ratio:16/9; border-radius:10px; overflow:hidden; border:1.5px solid var(--ink); background:#000;}
 .yt img, .yt iframe{position:absolute; inset:0; width:100%; height:100%; border:0; display:block; object-fit:cover;}
 .play{position:absolute; left:50%; top:50%; width:68px; height:48px; margin:-24px 0 0 -34px; border-radius:14px; background:var(--ink); transition:background .15s;}
@@ -54,9 +77,11 @@ h1{font-size:clamp(38px, 7vw, 60px);}
 .funding p{font-size:13.5px; line-height:1.55; color:var(--soft); margin:0 0 8px;}
 .funding .code{color:var(--muted); font-size:11px;}
 footer{margin-top:28px; color:var(--muted); line-height:1.6;}
+@media (max-width:1100px){ .ep{grid-template-columns:1fr; gap:18px;} }
+@media (max-width:900px){ .hero{grid-template-columns:1fr; gap:28px; margin-top:32px;} }
 @media (max-width:700px){
-  .hero{grid-template-columns:1fr; gap:22px; margin-top:32px;} .hero img{max-width:240px;}
-  .ep{grid-template-columns:1fr; gap:14px; padding:14px;}
+  .stage{height:360px;} .bub{max-width:78%;}
+  .ep{gap:14px; padding:14px;}
   .funding{flex-direction:column; align-items:flex-start;}
 }
 .fts-nav{position:sticky; top:10px; z-index:50; display:flex; gap:6px; padding:6px; margin:0 0 18px; border-radius:999px;
@@ -77,12 +102,15 @@ footer{margin-top:28px; color:var(--muted); line-height:1.6;}
   </div>
 
   <header class="hero">
-    <img src="img/cover.jpg" alt="From Thinking to Speaking podcast cover" width="260" height="260">
     <div>
-      <p class="eyebrow mono">Podcast · 6 episodes</p>
-      <h1>From Thinking to Speaking</h1>
+      <p class="onair mono"><b></b>On air · 6 episodes</p>
+      <h1>From Thinking to Speaking <span>Podcast</span></h1>
       <p class="lead">A podcast made by youth workers from across Europe and beyond. Small international teams planned, hosted and recorded these episodes during the Erasmus+ training course in Vircava, Latvia, in November 2026. They talk about public speaking, cognitive biases, social media, conflict, migration and cultural codes, in their own words and with their own stories.</p>
       <div class="pbtns"><a class="pbtn pbtn--spotify" href="https://open.spotify.com/show/3CPdjLUqOTwHtXjrMkjnW5" target="_blank" rel="noopener"><i></i>Spotify</a><a class="pbtn pbtn--youtube" href="https://www.youtube.com/@FromThinkingtoSpeaking" target="_blank" rel="noopener"><i></i>YouTube</a></div>
+    </div>
+    <div>
+      <div class="stage" aria-label="Questions from the episodes"><a class="bub on" href="#ep1" data-slot="0" style="--acc:#f2b705"><span class="bub-ep mono">Ep 01</span>Pineapple on pizza: yes or no?</a><a class="bub on" href="#ep6" data-slot="1" style="--acc:#e04f8f"><span class="bub-ep mono">Ep 06</span>Two kisses or three?</a><a class="bub on" href="#ep2" data-slot="2" style="--acc:#3f7fe0"><span class="bub-ep mono">Ep 02</span>Bad at maths, or just a bias?</a><a class="bub on" href="#ep3" data-slot="3" style="--acc:#ff4520"><span class="bub-ep mono">Ep 03</span>Who should set the limits?</a><a class="bub" href="#ep4" data-slot="0" style="--acc:#5b4bd6"><span class="bub-ep mono">Ep 04</span>Who didn&#x27;t clean the bathroom?</a><a class="bub" href="#ep5" data-slot="1" style="--acc:#2f9e6a"><span class="bub-ep mono">Ep 05</span>Tell your parents you love them.</a><a class="bub" href="#ep1" data-slot="2" style="--acc:#f2b705"><span class="bub-ep mono">Ep 01</span>Would the beaver be the rudest animal?</a><a class="bub" href="#ep6" data-slot="3" style="--acc:#e04f8f"><span class="bub-ep mono">Ep 06</span>Shoes on or off at the door?</a></div>
+      <div class="wave" aria-hidden="true"><i style="--h:59%;--d:-1.52s"></i><i style="--h:68%;--d:-1.04s"></i><i style="--h:27%;--d:-1.31s"></i><i style="--h:30%;--d:-0.59s"></i><i style="--h:25%;--d:-1.46s"></i><i style="--h:45%;--d:-0.06s"></i><i style="--h:73%;--d:-0.67s"></i><i style="--h:48%;--d:-0.15s"></i><i style="--h:72%;--d:-0.09s"></i><i style="--h:90%;--d:-0.20s"></i><i style="--h:46%;--d:-1.01s"></i><i style="--h:92%;--d:-1.52s"></i><i style="--h:91%;--d:-0.94s"></i><i style="--h:24%;--d:-1.56s"></i><i style="--h:23%;--d:-0.89s"></i><i style="--h:35%;--d:-0.46s"></i><i style="--h:36%;--d:-0.87s"></i><i style="--h:91%;--d:-0.49s"></i><i style="--h:41%;--d:-0.16s"></i><i style="--h:91%;--d:-1.02s"></i><i style="--h:65%;--d:-0.16s"></i><i style="--h:26%;--d:-0.90s"></i><i style="--h:97%;--d:-0.33s"></i><i style="--h:86%;--d:-0.68s"></i><i style="--h:58%;--d:-0.74s"></i><i style="--h:76%;--d:-0.58s"></i><i style="--h:49%;--d:-1.27s"></i><i style="--h:49%;--d:-0.13s"></i><i style="--h:56%;--d:-0.84s"></i><i style="--h:61%;--d:-1.17s"></i><i style="--h:54%;--d:-0.97s"></i><i style="--h:27%;--d:-0.19s"></i><i style="--h:71%;--d:-0.26s"></i><i style="--h:61%;--d:-0.24s"></i><i style="--h:80%;--d:-0.67s"></i><i style="--h:27%;--d:-1.22s"></i><i style="--h:91%;--d:-1.26s"></i><i style="--h:58%;--d:-0.54s"></i><i style="--h:62%;--d:-0.95s"></i><i style="--h:92%;--d:-1.28s"></i><i style="--h:26%;--d:-1.34s"></i><i style="--h:52%;--d:-0.76s"></i><i style="--h:26%;--d:-0.10s"></i><i style="--h:57%;--d:-1.04s"></i><i style="--h:75%;--d:-0.46s"></i><i style="--h:67%;--d:-1.42s"></i><i style="--h:62%;--d:-0.04s"></i><i style="--h:77%;--d:-0.57s"></i><i style="--h:96%;--d:-0.19s"></i><i style="--h:25%;--d:-0.35s"></i><i style="--h:54%;--d:-0.21s"></i><i style="--h:49%;--d:-0.64s"></i><i style="--h:81%;--d:-0.13s"></i><i style="--h:75%;--d:-0.64s"></i><i style="--h:53%;--d:-1.41s"></i><i style="--h:73%;--d:-1.38s"></i><i style="--h:53%;--d:-1.13s"></i><i style="--h:63%;--d:-1.09s"></i><i style="--h:66%;--d:-1.53s"></i><i style="--h:37%;--d:-0.13s"></i><i style="--h:37%;--d:-0.37s"></i><i style="--h:47%;--d:-0.02s"></i><i style="--h:93%;--d:-0.29s"></i><i style="--h:54%;--d:-0.01s"></i></div>
     </div>
   </header>
 
@@ -170,6 +198,21 @@ footer{margin-top:28px; color:var(--muted); line-height:1.6;}
   <footer class="mono">From Thinking to Speaking · Erasmus+ training course · Vircava, Latvia · 9–15 November 2026</footer>
 </div>
 <script>
+{
+  // Hero: speech bubbles pop up one after another, like a conversation (static under reduced motion).
+  const bubs = [...document.querySelectorAll('.bub')];
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && bubs.length > 4) {
+    let next = 4;
+    setInterval(() => {
+      const slot = next % 4;
+      for (const b of bubs) if (b.classList.contains('on') && b.dataset.slot == slot) b.classList.remove('on');
+      const b = bubs[next % bubs.length];
+      b.dataset.slot = slot;
+      setTimeout(() => b.classList.add('on'), 380);
+      next++;
+    }, 2200);
+  }
+}
 {
   // Click-to-play: the YouTube player loads only when someone presses play (lighter page, no YouTube cookies before that).
   for (const a of document.querySelectorAll('.yt')) {
