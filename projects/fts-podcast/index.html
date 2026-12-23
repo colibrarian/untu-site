@@ -59,12 +59,20 @@ footer{margin-top:28px; color:var(--muted); line-height:1.6;}
   .ep{grid-template-columns:1fr; gap:14px; padding:14px;}
   .funding{flex-direction:column; align-items:flex-start;}
 }
+.fts-nav{position:sticky; top:10px; z-index:50; display:flex; gap:6px; padding:6px; margin:0 0 18px; border-radius:999px;
+  background:rgba(22,21,19,.88); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); width:max-content; max-width:100%;
+  font:600 14px/1 'Figtree', system-ui, sans-serif;}
+.fts-nav a{display:flex; align-items:center; gap:8px; padding:10px 16px; border-radius:999px; color:#d9d4c4; text-decoration:none; white-space:nowrap;}
+.fts-nav a:hover{background:#2a2823; color:#fff;}
+.fts-nav a.on{background:#3f7fe0; color:#fff;}
+.fts-nav .fn-num{font:500 11px/1 'JetBrains Mono', ui-monospace, monospace; opacity:.6;}
+@media (max-width:760px){ .fts-nav{border-radius:22px; width:100%; overflow-x:auto; scrollbar-width:none;} .fts-nav a{padding:9px 13px; font-size:13px;} }
 </style>
 </head>
 <body>
 <div class="wrap">
+  <nav class="fts-nav" aria-label="FTS pages"><a href="../fts"><span class="fn-num">01</span>Overview</a><a href="./" aria-current="page" class="on"><span class="fn-num">02</span>Podcast</a><a href="../fts-library"><span class="fn-num">03</span>Library</a><a href="../fts-follow-up"><span class="fn-num">04</span>Follow-up kit</a><a href="../fts-programme"><span class="fn-num">05</span>Infopack archive</a></nav>
   <div class="bar mono">
-    <a class="back" href="../fts-library#podcasting">← FTS Library</a>
     <span><span class="rec"></span>From Thinking to Speaking · Podcast</span>
   </div>
 
